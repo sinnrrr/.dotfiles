@@ -1,0 +1,21 @@
+cf  ${XDG_CONFIG_HOME:-$HOME/.config}
+df  $HOME/.dotfiles
+D   ${XDG_DOWNLOAD_DIR:-$HOME/Downloads}
+dd  ${XDG_DOCUMENTS_DIR:-$HOME/Documents}
+h   $HOME
+
+L   $HOME/.local
+lv  $HOME/.local/share/lunarvim
+
+W   ${WORK_HOME:-$HOME/Work}
+rai ${WORK_HOME:-$HOME/Work}/commercial/REMOVED
+rpi ${WORK_HOME:-$HOME/Work}/commercial/REMOVED
+ra  ${WORK_HOME:-$HOME/Work}/commercial/REMOVED
+rpc ${WORK_HOME:-$HOME/Work}/commercial/REMOVED
+rmq ${WORK_HOME:-$HOME/Work}/commercial/REMOVED
+
+P   ${WORK_HOME:-$HOME/Work}/personal
+ll  ${WORK_HOME:-$HOME/Work}/leetcode
+lg  ${WORK_HOME:-$HOME/Work}/grokking
+
+U   ${WORK_HOME:-$HOME/Work}/university

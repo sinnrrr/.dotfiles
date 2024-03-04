@@ -1,0 +1,9 @@
+---
+stow_items:
+  - karabiner
+  - lf
+  - skhd
+  - yabai
+  - zsh
+  - bin
+brewfile_dir: '{{ myansible_dir }}/files'

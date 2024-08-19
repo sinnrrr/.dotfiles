@@ -1,0 +1,52 @@
+#!/usr/bin/env zsh
+
+tmuxinator_list=$(command -v tmuxinator > /dev/null && tmuxinator list | tail -n +2 | tr ' ' '\n' | grep -v '^$')
+
+if [[ $# -eq 1 ]]; then
+    selected=$1
+else
+    selected=$({
+            echo ~/.dotfiles;
+            fd . \
+                ~/Documents/commercial \
+                ~/Documents/commercial/REMOVED ~/Documents/commercial/REMOVED \
+                ~/Documents/commercial/REMOVED \
+                ~/Documents/personal/labs \
+                ~/Documents/personal/projects \
+                --type d --max-depth 1;
+            fd . \
+                ~/Documents/commercial/REMOVED \
+                --type d --max-depth 3;
+            echo $tmuxinator_list
+    } | fzf)
+fi
+
+if [[ -z $selected ]]; then
+    exit 0
+fi
+
+selected_name=$(basename "$selected" | tr . _)
+is_preconfigured_tmux=$(echo $tmuxinator_list | grep -q "^$selected_name\$" ; echo $?)
+tmux_running=$(pgrep tmux)
+
+if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
+    if [ "$is_preconfigured_tmux" -eq 0 ]; then
+        tmuxinator start "$selected_name"
+    else
+        tmux new-session -ds "$selected_name" -c "$selected"
+        tmux send-keys -t "$selected_name" "nvim_restore_session_for_curr_dir" C-m
+        tmux attach-session -t "$selected_name"
+    fi
+    exit 0
+fi
+
+if ! tmux has-session -t="$selected_name" 2> /dev/null; then
+    if [ "$is_preconfigured_tmux" -eq 0 ]; then
+        tmuxinator start "$selected_name"
+    else
+        tmux new-session -ds "$selected_name" -c "$selected"
+        tmux send-keys -t "$selected_name" "nvim_restore_session_for_curr_dir" C-m
+    fi
+fi
+
+tmux switch-client -t "$selected_name"

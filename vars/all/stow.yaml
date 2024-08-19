@@ -1,0 +1,17 @@
+---
+stow_common_items:
+  - alacritty
+  - tmux
+  - asdf
+  - bat
+  - bin
+  - btop
+  - git
+  - k9s
+  - nvim
+  - spotify-player
+  - zsh
+  - shell
+  - yamlfmt
+
+dotfiles_state: present

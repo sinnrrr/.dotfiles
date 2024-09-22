@@ -2,17 +2,17 @@
 # 0x18 maps to =
 
 # apps shortcuts
-ctrl + alt + cmd - return : kitty --single-instance --instance-group base -d ~ zsh -l -c tmux
+ctrl + alt + cmd - return : kitty -o allow_remote_control=yes -o enabled_layouts=tall --single-instance --instance-group base -d ~ zsh -l -c tmux
 ctrl + alt + cmd + shift - return : yabai -m window --toggle QuickTerminal || kitty --single-instance --instance-group quickterm --title QuickTerminal --directory "${HOME}" tmux new -A -s quickterm
 ctrl + alt + cmd - o : open -n /System/Applications/System\ Settings.app
 ctrl + alt + cmd - b : open -n /Applications/Brave\ Browser.app
+ctrl + alt + cmd - t : open -n /Applications/Brave\ Browser.app --args --new-window https://meet.google.com/new
 # selection screenshot to the clipboard without sound
 ctrl + alt + cmd - p : screencapture -cix /dev/null
 # screenshot with options
 ctrl + alt + cmd + shift - p : screencapture -Pix /dev/null
 ctrl + alt + cmd + shift - r : screencapture -iU /dev/null
 ctrl + alt + cmd - 0x18 : yabai -m space --toggle mission-control
-ctrl + alt + cmd - d : killall dmenu-mac; exec dmenu-mac
 
 # change layouts
 ctrl + alt + cmd - t : yabai -m space --layout bsp;

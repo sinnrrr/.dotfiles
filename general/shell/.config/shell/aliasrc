@@ -22,7 +22,7 @@ alias \
 alias \
   g="git" \
   lg="lazygit" \
-  c="clear" \
+  c="claude" \
   s="spotify_player" \
   t="btop" \
   top="btop" \

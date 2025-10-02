@@ -3,6 +3,7 @@
 services:
   'github.prod.hulu.com': 'github:github.prod.hulu.com'
   'github.example.com': 'github:github.example.com'
+  'github.bamtech.co': 'github:github.bamtech.co'
 gui:
  theme:
    activeBorderColor:

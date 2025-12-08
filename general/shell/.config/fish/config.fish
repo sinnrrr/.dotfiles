@@ -58,5 +58,6 @@ end
 fnm env --use-on-cd --shell fish | source
 
 alias k kubectl
+alias tf terraform
 alias lg lazygit
 alias ji "jira issue list -w -s~Done --order-by status"

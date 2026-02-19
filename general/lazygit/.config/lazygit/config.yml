@@ -4,6 +4,10 @@ services:
   'github.prod.hulu.com': 'github:github.prod.hulu.com'
   'github.example.com': 'github:github.example.com'
   'github.bamtech.co': 'github:github.bamtech.co'
+git:
+  pagers:
+    - pager: delta --paging=never
+    - externalDiffCommand: difft --color=always
 gui:
  theme:
    activeBorderColor:

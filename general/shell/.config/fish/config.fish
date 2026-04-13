@@ -79,5 +79,5 @@ alias tf terraform
 alias lg lazygit
 alias pip pip3
 alias python python3
-alias gh-dash "GH_HOST=github.example.com gh dash"
+alias ghp "GH_HOST=github.example.com gh dash"
 alias ji "jira issue list -w -s~Done --order-by status"

@@ -2,6 +2,12 @@
 	ignorecase = false
 [push]
 	autoSetupRemote = true
+[pull]
+	rebase = true
+[url "git@github.example.com:"]
+	insteadOf = https://github.example.com/
+[delta]
+	syntax-theme = "Catppuccin Mocha"
 
 [includeIf "gitdir:/Users/sinnrrr/"]
 	path = ~/.config/git/.gitconfig.personal

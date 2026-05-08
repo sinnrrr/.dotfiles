@@ -77,7 +77,10 @@ fnm env --use-on-cd --log-level=quiet --shell fish | source
 alias k kubectl
 alias tf terraform
 alias lg lazygit
-alias pip pip3
-alias python python3
 alias ghp "GH_HOST=github.example.com gh dash"
 alias ji "jira issue list -w -s~Done --order-by status"
+
+# Added by LM Studio CLI (lms)
+set -gx PATH $PATH /Users/sinnrrr/.lmstudio/bin
+# End of LM Studio CLI section
+

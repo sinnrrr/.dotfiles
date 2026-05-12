@@ -4,8 +4,6 @@
 	autoSetupRemote = true
 [pull]
 	rebase = true
-[url "git@github.example.com:"]
-	insteadOf = https://github.example.com/
 [delta]
 	syntax-theme = "Catppuccin Mocha"
 

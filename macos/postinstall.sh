@@ -50,7 +50,7 @@ if command -v fish >/dev/null 2>&1; then
   if ! grep -qx "$FISH_PATH" /etc/shells; then
     echo "$FISH_PATH" | sudo tee -a /etc/shells
   fi
-  chsh -s "$FISH_PATH"
+  sudo chsh -s "$FISH_PATH" "$USER"
 fi
 
 if [[ "$(scutil --get ComputerName 2>/dev/null)" == *"REMOVED"* ]]; then
@@ -62,6 +62,8 @@ if [[ "$(scutil --get ComputerName 2>/dev/null)" == *"REMOVED"* ]]; then
     gh auth login --hostname github.example.com
   fi
   gh auth setup-git --hostname github.example.com
+  brew tap --custom-remote REMOVED/tap https://github.example.com/REMOVED/homebrew-tap
+  brew tap --custom-remote REMOVED/REMOVED https://github.example.com/REMOVED/homebrew-REMOVED
 fi
 
 log "Making sure all Brew packages are installed and up to date..."
@@ -78,7 +80,6 @@ ln -sf /Applications/AeroSpace.app/Contents/MacOS/AeroSpace /opt/homebrew/bin/ae
 log "Setting Firefox as default browser and PDF viewer..."
 if command -v duti >/dev/null 2>&1; then
   duti -s org.mozilla.firefox http
-  duti -s org.mozilla.firefox https
   duti -s org.mozilla.firefox pdf all
 fi
 

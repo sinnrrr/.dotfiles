@@ -258,14 +258,6 @@ cask 'wezterm'
 cask 'zed'
 cask 'zoom'
 
-tap 'ankitpokhrel/jira-cli'
-
-tap 'REMOVED/tap'
-cask 'disney-claude'
-
-tap 'REMOVED/REMOVED'
-brew 'REMOVED'
-
 tap 'dlvhdr/formulae'
 
 tap 'docker/tap'

@@ -66,19 +66,6 @@ if command -v fish >/dev/null 2>&1; then
   sudo chsh -s "$FISH_PATH" "$USER"
 fi
 
-if [[ "$(scutil --get ComputerName 2>/dev/null)" == *"REMOVED"* ]]; then
-  log "Authenticating with GitHub Enterprise..."
-  if ! command -v gh >/dev/null 2>&1; then
-    brew install gh
-  fi
-  if ! gh auth status --hostname github.example.com &>/dev/null; then
-    gh auth login --hostname github.example.com --git-protocol https
-    gh auth setup-git --hostname github.example.com
-  fi
-  brew tap --custom-remote REMOVED/tap https://github.example.com/REMOVED/homebrew-tap
-  brew tap --custom-remote REMOVED/REMOVED https://github.example.com/REMOVED/homebrew-REMOVED
-fi
-
 log "Making sure all Brew packages are installed and up to date..."
 if command -v brew >/dev/null 2>&1; then
   if ! brew list brew-file >/dev/null 2>&1; then

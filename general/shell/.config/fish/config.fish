@@ -75,8 +75,6 @@ end
 alias k kubectl
 alias tf terraform
 alias lg lazygit
-alias ghp "GH_HOST=github.example.com gh dash"
-alias ji "jira issue list -w -s~Done --order-by status"
 
 # Added by LM Studio CLI (lms)
 set -gx PATH $PATH /Users/sinnrrr/.lmstudio/bin

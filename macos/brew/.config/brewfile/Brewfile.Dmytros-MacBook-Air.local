@@ -1,38 +1,41 @@
 
 # tap repositories and their packages
 
-tap 'homebrew/core'
-brew 'biome'
-brew 'exiftool'
-brew 'ffmpeg'
-brew 'git-delta'
-brew 'jq'
-brew 'libarchive'
-brew 'lua'
-brew 'luajit'
-brew 'mas'
-brew 'mergiraf'
-brew 'poppler'
-brew 'rust'
-brew 'speedtest-cli'
+tap homebrew/core
+brew biome
+brew exiftool
+brew ffmpeg
+brew git-delta
+brew jq
+brew libarchive
+brew lua
+brew luajit
+brew ollama
+brew poppler
+brew rust
+brew speedtest-cli
 
-tap 'homebrew/cask'
-cask 'claude-code'
-cask 'gimp'
-cask 'google-chrome'
-cask 'google-drive'
-cask 'insta360-studio'
-cask 'orbstack'
-cask 'quarto'
-cask 'rawtherapee'
-cask 'readdle-spark'
+tap homebrew/cask
+cask claude-code
+cask gimp
+cask google-drive
+cask insta360-studio
+cask meetily
+cask orbstack
+cask quarto
+cask rawtherapee
+cask readdle-spark
+cask steam
 
-tap 'mhaeuser/mhaeuser'
+tap mhaeuser/mhaeuser
 
-tap 'nikitabobko/tap'
+tap nikitabobko/tap
 
-tap 'raine/claude-history'
+tap raine/claude-history
 
-tap 'rcmdnk/file'
+tap rcmdnk/file
 
-tap 'walavave/tap'
+tap walavave/tap
+
+tap yazinsai/openoats
+cask openoats

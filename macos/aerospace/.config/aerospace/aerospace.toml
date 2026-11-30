@@ -87,6 +87,10 @@ if.app-id = 'com.readdle.SparkDesktop'
 run = ['move-node-to-workspace Mail']
 
 [[on-window-detected]]
+if.app-name-regex-substring = '^Outlook'
+run = ['move-node-to-workspace Mail']
+
+[[on-window-detected]]
 if.app-id = 'com.spotify.client'
 run = ['move-node-to-workspace Music']
 

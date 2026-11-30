@@ -102,6 +102,10 @@ if.app-id = 'com.microsoft.teams2'
 run = ['move-node-to-workspace Social']
 
 [[on-window-detected]]
+if.app-id = 'ru.keepcoder.Telegram'
+run = ['move-node-to-workspace Social']
+
+[[on-window-detected]]
 if.app-id = 'com.apple.iWork.Pages'
 run = ['move-node-to-workspace Social']
 

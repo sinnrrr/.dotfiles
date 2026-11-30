@@ -28,6 +28,7 @@ cask google-chrome
 cask kitlangton-hex
 cask libreoffice
 cask obsidian
+cask telegram
 cask vercel
 cask zoom
 

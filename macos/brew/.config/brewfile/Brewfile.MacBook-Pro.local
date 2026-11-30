@@ -29,6 +29,7 @@ cask libreoffice
 cask obsidian
 cask telegram
 cask vercel
+cask whatsapp
 cask zoom
 
 tap coleam00/archon

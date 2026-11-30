@@ -80,7 +80,7 @@ cask lulu
 cask orbstack
 cask soundanchor
 cask spotify
-cask thaw@beta
+cask thaw
 cask wezterm@nightly
 
 # Main file

@@ -105,10 +105,10 @@ fi
 mkdir -p ~/Work/{repos,research,notes,wk,archive}
 chmod +a "everyone deny add_file,add_subdirectory" ~/Work
 
-log "Launching Karabiner, AeroSpace, Hidden Bar, LinearMouse, BetterDisplay, and WezTerm..."
+log "Launching Karabiner, AeroSpace, Thaw, LinearMouse, BetterDisplay, and WezTerm..."
 pgrep -q "Karabiner" || open -a "Karabiner-Elements"
 open -a "AeroSpace"
-open -a "Hidden Bar"
+open -a "Thaw"
 pgrep -q "LinearMouse" || open -a "LinearMouse"
 pgrep -q "BetterDisplay" || open -a "BetterDisplay"
 pgrep -q "wezterm-gui" || open -a "WezTerm"

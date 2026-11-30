@@ -74,13 +74,13 @@ brew zoxide
 cask betterdisplay
 cask firefox
 cask font-jetbrains-mono-nerd-font
-cask hiddenbar
 cask karabiner-elements
 cask linearmouse
 cask lulu
 cask orbstack
 cask soundanchor
 cask spotify
+cask thaw@beta
 cask wezterm@nightly
 
 # Main file

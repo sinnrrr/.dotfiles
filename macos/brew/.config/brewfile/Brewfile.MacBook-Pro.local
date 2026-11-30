@@ -25,7 +25,6 @@ brew tree
 
 tap homebrew/cask
 cask google-chrome
-cask kitlangton-hex
 cask libreoffice
 cask obsidian
 cask telegram

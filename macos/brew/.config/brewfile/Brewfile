@@ -79,6 +79,7 @@ cask karabiner-elements
 cask linearmouse
 cask lulu
 cask orbstack
+cask soundanchor
 cask spotify
 cask wezterm@nightly
 

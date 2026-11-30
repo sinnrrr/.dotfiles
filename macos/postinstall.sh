@@ -63,6 +63,12 @@ defaults write com.apple.WindowManager GloballyEnabled -bool false
 log "Disabling click wallpaper to reveal desktop..."
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
+WALLPAPER="$(dirname "${BASH_SOURCE[0]}")/../work/wallpaper.heic"
+if [ -f "$WALLPAPER" ]; then
+  log "Setting wallpaper..."
+  osascript -e "tell application \"System Events\" to set picture of every desktop to \"$WALLPAPER\""
+fi
+
 log "Making sure all Brew packages are installed and up to date..."
 if command -v brew >/dev/null 2>&1; then
   if ! brew list brew-file >/dev/null 2>&1; then

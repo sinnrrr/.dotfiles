@@ -1,27 +1,42 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.0",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "if" : {
         "device" : {
-          "productID" : "0xb030",
-          "serialNumber" : "56EC2E91",
           "category" : "mouse",
+          "productID" : "0xb030",
           "productName" : "Logi POP Mouse",
+          "serialNumber" : "56EC2E91",
+          "vendorID" : "0x46d"
+        }
+      },
+      "scrolling" : {
+        "acceleration" : 1,
+        "distance" : {
+          "vertical" : "auto"
+        },
+        "reverse" : {
+          "vertical" : true
+        },
+        "speed" : {
+          "vertical" : 0
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xb030",
+          "productName" : "V-Logi POP Mouse",
           "vendorID" : "0x46d"
         }
       },
       "scrolling" : {
         "reverse" : {
           "vertical" : true
-        },
-        "speed" : {
-          "vertical" : 0
-        },
-        "distance" : {
-          "vertical" : "auto"
-        },
-        "acceleration" : 1
+        }
       }
     }
   ]

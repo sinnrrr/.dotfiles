@@ -34,6 +34,7 @@ Mail = 'DELL U2723QE'
 [mode.main.binding]
 cmd-h = []     # Disable "hide application"
 cmd-alt-h = [] # Disable "hide others"
+cmd-m = []     # Disable "minimize"
 
 ctrl-alt-cmd-q = 'close'
 ctrl-alt-cmd-f = 'fullscreen'
@@ -72,13 +73,13 @@ ctrl-alt-cmd-shift-semicolon = 'move-node-to-workspace next'
 ctrl-alt-cmd-0 = 'workspace-back-and-forth'
 ctrl-alt-cmd-1 = 'workspace Code'
 ctrl-alt-cmd-shift-1 = 'move-node-to-workspace Code'
-ctrl-alt-cmd-2 = 'workspace Social'
+ctrl-alt-cmd-2 = ['exec-and-forget social', 'workspace Social']
 ctrl-alt-cmd-shift-2 = 'move-node-to-workspace Social'
 ctrl-alt-cmd-3 = 'workspace Data'
 ctrl-alt-cmd-shift-3 = 'move-node-to-workspace Data'
 ctrl-alt-cmd-8 = ['exec-and-forget open -a "Spotify"', 'workspace Music']
 ctrl-alt-cmd-shift-8 = 'move-node-to-workspace Music'
-ctrl-alt-cmd-9 = ['exec-and-forget open -a "Spark Desktop"', 'workspace Mail']
+ctrl-alt-cmd-9 = ['exec-and-forget email', 'workspace Mail']
 ctrl-alt-cmd-shift-9 = 'move-node-to-workspace Mail'
 
 [[on-window-detected]]
@@ -103,6 +104,10 @@ run = ['move-node-to-workspace Social']
 
 [[on-window-detected]]
 if.app-id = 'ru.keepcoder.Telegram'
+run = ['move-node-to-workspace Social']
+
+[[on-window-detected]]
+if.app-id = 'net.whatsapp.WhatsApp'
 run = ['move-node-to-workspace Social']
 
 [[on-window-detected]]

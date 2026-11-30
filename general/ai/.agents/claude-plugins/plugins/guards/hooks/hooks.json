@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -e '.tool_input.model and .tool_input.effort' >/dev/null || printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Set both model and effort on every Agent call. Pick what fits the task.\"}}'"
+            "command": "jq -e '.tool_input.subagent_type == \"web-fetch\" or (.tool_input.model and .tool_input.effort)' >/dev/null || { echo 'Set both model and effort on every Agent call. Pick what fits the task.' >&2; exit 2; }"
           }
         ]
       },
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Library, framework and API documentation in this environment comes from Context7 via the find-docs skill (npx ctx7@latest library/docs). Web search and fetch are for everything else.\"}}'"
+            "command": "jq -c --arg c 'Library, framework and API documentation in this environment comes from Context7 via the find-docs skill (npx ctx7@latest library/docs). Web search and fetch are for everything else.' '{hookSpecificOutput: {hookEventName: .hook_event_name, additionalContext: $c}}'"
           }
         ]
       }

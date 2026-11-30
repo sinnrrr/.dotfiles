@@ -1,2 +1,2 @@
 [commands]
-"Brewfile" = "brew file install"
+"Brewfile" = "brew file install -V warning && brew file init -y -V warning"

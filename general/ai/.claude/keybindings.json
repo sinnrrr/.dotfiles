@@ -10,7 +10,8 @@
         "ctrl+g": "command:lazygit",
         "meta+d": "abovePrompt:focus",
         "meta+m": "chat:modelPicker",
-        "meta+s": "chat:stash"
+        "meta+s": "chat:stash",
+        "meta+r": "command:resume"
       }
     },
     {

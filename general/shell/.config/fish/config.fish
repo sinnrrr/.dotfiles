@@ -15,10 +15,6 @@ end
 fish_config theme choose catppuccin-mocha
 set -g fish_prompt_pwd_dir_length 0
 
-set -gx HOMEBREW_BREWFILE_ON_REQUEST 1
-set -gx HOMEBREW_BREWFILE_FORM file
-set -gx HOMEBREW_BREWFILE_APPSTORE 1
-
 function yazi
     set tmp (mktemp -t "yazi-cwd.XXXXXX")
     command yazi $argv --cwd-file="$tmp"

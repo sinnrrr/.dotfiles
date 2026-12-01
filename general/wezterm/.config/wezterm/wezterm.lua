@@ -12,7 +12,10 @@ config.font = wezterm.font_with_fallback({ { family = "JetBrainsMono Nerd Font",
 config.color_scheme = "Catppuccin Mocha"
 config.window_decorations = "RESIZE"
 config.window_frame = {
-	font = wezterm.font_with_fallback({ { family = "JetBrainsMono Nerd Font", weight = "ExtraBold" }, { family = "Menlo", weight = "Bold", scale = 1.3 } }),
+	font = wezterm.font_with_fallback({
+		{ family = "JetBrainsMono Nerd Font", weight = "ExtraBold" },
+		{ family = "Menlo", weight = "Bold", scale = 1.3 },
+	}),
 	font_size = 13,
 }
 config.font_size = 15
@@ -54,6 +57,10 @@ wezterm.on("format-tab-title", function(tab)
 end)
 
 wezterm.on("gui-attached", function()
+	for _, window in ipairs(wezterm.mux.all_windows()) do
+		local tabs = window:tabs()
+		tabs[#tabs]:activate()
+	end
 	wezterm.time.call_after(0.5, function()
 		for _, window in ipairs(wezterm.gui.gui_windows()) do
 			local dims = window:get_dimensions()

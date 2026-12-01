@@ -1,0 +1,7 @@
+#!/bin/sh
+w="wezterm cli --no-auto-start --prefer-mux"
+win=$(${w} list | awk 'NR==2 {print $1}')
+if [ -n "${win}" ] && pane=$(${w} spawn --window-id "${win}"); then
+  ${w} activate-pane --pane-id "${pane}"
+fi
+open -a WezTerm

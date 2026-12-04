@@ -18,7 +18,8 @@
       "context": "ModelPicker",
       "bindings": {
         "h": "modelPicker:decreaseEffort",
-        "l": "modelPicker:increaseEffort"
+        "l": "modelPicker:increaseEffort",
+        "enter": "modelPicker:thisSessionOnly"
       }
     },
     {

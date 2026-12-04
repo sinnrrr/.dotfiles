@@ -40,6 +40,7 @@ sudo pmset -c displaysleep 30
 log "Setting key repeat rate..."
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
+defaults write com.github.wez.wezterm ApplePressAndHoldEnabled -bool false
 
 log "Hiding dock..."
 defaults write com.apple.dock autohide -bool true

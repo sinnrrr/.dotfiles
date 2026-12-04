@@ -107,7 +107,12 @@ run = ['move-node-to-workspace Code']
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
+if.window-title-regex-substring = '^(Meeting join|Shared content|Captions|Interpreters|RTT) \|'
 run = ['move-node-to-workspace Meet']
+
+[[on-window-detected]]
+if.app-id = 'com.microsoft.teams2'
+run = ['move-node-to-workspace Chat']
 
 [[on-window-detected]]
 if.app-id = 'us.zoom.xos'

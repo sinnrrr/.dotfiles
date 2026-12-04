@@ -1,2 +1,5 @@
 [commands]
 "Brewfile" = "brew file install -V warning && brew file init -y -V warning"
+
+[misc]
+first = ["brew_formula", "custom_commands"]

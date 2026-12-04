@@ -4,7 +4,7 @@ start-at-login = true
 
 
 # v2 no longer infers these from key bindings, so list them explicitly.
-persistent-workspaces = ['Code', 'Social', 'Data', 'Music', 'Mail']
+persistent-workspaces = ['Code', 'Chat', 'Meet', 'Other', 'Music', 'Mail']
 
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 # The 'accordion-padding' specifies the size of accordion padding
@@ -25,8 +25,9 @@ PATH = '${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/s
 # See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [workspace-to-monitor-force-assignment]
 Code = 'DELL U2723QE'
-Social = 'DELL U2723QE'
-Data = 'DELL U2723QE'
+Chat = 'DELL U2723QE'
+Meet = 'DELL U2723QE'
+Other = 'DELL U2723QE'
 Music = 'Built-in Retina Display'
 Mail = 'DELL U2723QE'
 
@@ -73,10 +74,12 @@ ctrl-alt-cmd-shift-semicolon = 'move-node-to-workspace next'
 ctrl-alt-cmd-0 = 'workspace-back-and-forth'
 ctrl-alt-cmd-1 = 'workspace Code'
 ctrl-alt-cmd-shift-1 = 'move-node-to-workspace Code'
-ctrl-alt-cmd-2 = ['exec-and-forget social', 'workspace Social']
-ctrl-alt-cmd-shift-2 = 'move-node-to-workspace Social'
-ctrl-alt-cmd-3 = 'workspace Data'
-ctrl-alt-cmd-shift-3 = 'move-node-to-workspace Data'
+ctrl-alt-cmd-2 = ['exec-and-forget chat', 'workspace Chat']
+ctrl-alt-cmd-shift-2 = 'move-node-to-workspace Chat'
+ctrl-alt-cmd-3 = 'workspace Meet'
+ctrl-alt-cmd-shift-3 = 'move-node-to-workspace Meet'
+ctrl-alt-cmd-4 = 'workspace Other'
+ctrl-alt-cmd-shift-4 = 'move-node-to-workspace Other'
 ctrl-alt-cmd-8 = ['exec-and-forget open -a "Spotify"', 'workspace Music']
 ctrl-alt-cmd-shift-8 = 'move-node-to-workspace Music'
 ctrl-alt-cmd-9 = ['exec-and-forget email', 'workspace Mail']
@@ -104,22 +107,34 @@ run = ['move-node-to-workspace Code']
 
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
-run = ['move-node-to-workspace Social']
+run = ['move-node-to-workspace Meet']
+
+[[on-window-detected]]
+if.app-id = 'us.zoom.xos'
+run = ['move-node-to-workspace Meet']
+
+[[on-window-detected]]
+if.app-name-regex-substring = '^Google Meet$'
+run = ['move-node-to-workspace Meet']
 
 [[on-window-detected]]
 if.app-id = 'ru.keepcoder.Telegram'
-run = ['move-node-to-workspace Social']
+run = ['move-node-to-workspace Chat']
 
 [[on-window-detected]]
 if.app-id = 'net.whatsapp.WhatsApp'
-run = ['move-node-to-workspace Social']
+run = ['move-node-to-workspace Chat']
+
+[[on-window-detected]]
+if.app-id = 'com.apple.MobileSMS'
+run = ['move-node-to-workspace Chat']
 
 [[on-window-detected]]
 if.app-id = 'com.apple.iWork.Pages'
-run = ['move-node-to-workspace Social']
+run = ['move-node-to-workspace Chat']
 
 # Catch-all — must stay last. First match wins, so specific rules above run
-# first; anything unmatched falls through to Data (ws 3).
+# first; anything unmatched falls through to Other (ws 4).
 [[on-window-detected]]
 if = 'true'
-run = ['move-node-to-workspace Data']
+run = ['move-node-to-workspace Other']

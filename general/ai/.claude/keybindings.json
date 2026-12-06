@@ -5,13 +5,11 @@
     {
       "context": "Chat",
       "bindings": {
-        "ctrl+x ctrl+p": "chat:imagePaste",
-        "ctrl+v": null,
         "ctrl+g": "command:lazygit",
-        "meta+d": "abovePrompt:focus",
+        "meta+k": "abovePrompt:focus",
         "meta+m": "chat:modelPicker",
-        "meta+s": "chat:stash",
-        "meta+r": "command:resume"
+        "meta+j": "chat:stash",
+        "meta+u": "command:resume"
       }
     },
     {

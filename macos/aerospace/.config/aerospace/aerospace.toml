@@ -135,7 +135,7 @@ if.app-id = 'com.apple.MobileSMS'
 run = ['move-node-to-workspace Chat']
 
 [[on-window-detected]]
-if.app-id = 'com.apple.iWork.Pages'
+if.app-id = 'com.apple.Pages'
 run = ['move-node-to-workspace Chat']
 
 # Catch-all — must stay last. First match wins, so specific rules above run

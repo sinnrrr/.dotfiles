@@ -23,7 +23,6 @@ defaults write com.apple.Siri 'UserHasDeclinedEnable' -bool true # don't ask to 
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>' # no Cmd+Space Spotlight
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1572864</integer></array><key>type</key><string>standard</string></dict></dict>' # no Finder search shortcut
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 160 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>100</integer><integer>2</integer><integer>1835008</integer></array><key>type</key><string>standard</string></dict></dict>' # Show Apps on Ctrl+Cmd+Option+D
-defaults write -g NSUserKeyEquivalents -dict-add "Lock Screen" "$(printf '~\033')" # lock screen on physical Cmd+Escape (Karabiner swaps Cmd/Option)
 defaults write NSGlobalDomain KeyRepeat -int 2 # fast key repeat
 defaults write NSGlobalDomain InitialKeyRepeat -int 15 # short delay before repeat
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 3 # Tab moves between dialog buttons
@@ -106,8 +105,36 @@ fi
 mkdir -p ~/Work/{repos,research,notes,wk,archive}
 chmod +a "everyone deny add_file,add_subdirectory" ~/Work
 
-log "Launching Karabiner, AeroSpace, Thaw, LinearMouse, BetterDisplay, and WezTerm..."
-pgrep -q "Karabiner" || open -a "Karabiner-Elements"
+log "Setting up kanata..."
+if command -v kanata >/dev/null 2>&1; then
+  VHID_VERSION=8.9.0
+  VHID_DAEMON="/Library/Application Support/org.pqrs/Karabiner-DriverKit-VirtualHIDDevice/Applications/Karabiner-VirtualHIDDevice-Daemon.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Daemon"
+  VHID_PLIST=/Library/LaunchDaemons/org.pqrs.Karabiner-VirtualHIDDevice-Daemon.plist
+  if [ ! -x "$VHID_DAEMON" ]; then
+    PKG="$(mktemp -d)/vhid.pkg"
+    curl -fsSL -o "$PKG" "https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/releases/download/v$VHID_VERSION/Karabiner-DriverKit-VirtualHIDDevice-$VHID_VERSION.pkg"
+    sudo installer -pkg "$PKG" -target /
+    sudo /Applications/.Karabiner-VirtualHIDDevice-Manager.app/Contents/MacOS/Karabiner-VirtualHIDDevice-Manager forceActivate
+  fi
+  if [ ! -f "$VHID_PLIST" ]; then
+    sudo tee "$VHID_PLIST" >/dev/null <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>org.pqrs.Karabiner-VirtualHIDDevice-Daemon</string>
+  <key>ProgramArguments</key><array><string>$VHID_DAEMON</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+</dict>
+</plist>
+EOF
+    sudo launchctl bootstrap system "$VHID_PLIST"
+  fi
+  sudo brew services start kanata
+fi
+
+log "Launching AeroSpace, Thaw, LinearMouse, BetterDisplay, and WezTerm..."
 open -a "AeroSpace"
 open -a "Thaw"
 pgrep -q "LinearMouse" || open -a "LinearMouse"

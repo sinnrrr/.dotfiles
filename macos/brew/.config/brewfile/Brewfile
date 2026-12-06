@@ -41,6 +41,7 @@ brew gitleaks
 brew helix
 brew imagemagick
 brew jq
+brew kanata
 brew lazygit
 brew lua-language-server
 brew mas
@@ -74,7 +75,6 @@ brew zoxide
 cask betterdisplay
 cask firefox
 cask font-jetbrains-mono-nerd-font
-cask karabiner-elements
 cask linearmouse
 cask lulu
 cask orbstack

@@ -33,7 +33,6 @@ Mail = 'DELL U2723QE'
 
 # 'main' binding mode declaration
 [mode.main.binding]
-cmd-h = []     # Disable "hide application"
 cmd-alt-h = [] # Disable "hide others"
 cmd-m = []     # Disable "minimize"
 
@@ -74,7 +73,7 @@ ctrl-alt-cmd-shift-semicolon = 'move-node-to-workspace next'
 ctrl-alt-cmd-0 = 'workspace-back-and-forth'
 ctrl-alt-cmd-1 = 'workspace Code'
 ctrl-alt-cmd-shift-1 = 'move-node-to-workspace Code'
-ctrl-alt-cmd-2 = ['exec-and-forget chat', 'workspace Chat']
+ctrl-alt-cmd-2 = 'workspace Chat'
 ctrl-alt-cmd-shift-2 = 'move-node-to-workspace Chat'
 ctrl-alt-cmd-3 = 'workspace Meet'
 ctrl-alt-cmd-shift-3 = 'move-node-to-workspace Meet'
@@ -135,7 +134,7 @@ if.app-id = 'com.apple.MobileSMS'
 run = ['move-node-to-workspace Chat']
 
 [[on-window-detected]]
-if.app-id = 'com.apple.iWork.Pages'
+if.app-id = 'com.apple.Pages'
 run = ['move-node-to-workspace Chat']
 
 # Catch-all — must stay last. First match wins, so specific rules above run

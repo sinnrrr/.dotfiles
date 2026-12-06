@@ -81,16 +81,11 @@ config.mouse_bindings = {
 }
 
 config.keys = {
-	{
-		key = "v",
-		mods = "CTRL",
-		action = wezterm.action.PasteFrom("Clipboard"),
-	},
 	{ key = "Enter", mods = "ALT", action = act.DisableDefaultAssignment },
-	{ key = "f", mods = "CTRL|SHIFT", action = file_links.hint_mode },
+	{ key = "f", mods = "SUPER|SHIFT", action = file_links.hint_mode },
 	{
 		key = "\\",
-		mods = "CTRL",
+		mods = "SUPER",
 		action = wezterm.action.SplitPane({
 			direction = "Right",
 			command = { args = { shell, "-lc", "$CODING_AGENT" } },
@@ -99,43 +94,20 @@ config.keys = {
 	},
 	{
 		key = "/",
-		mods = "CTRL",
+		mods = "SUPER",
 		action = wezterm.action.SplitPane({
 			direction = "Down",
 			command = { args = { shell, "-l" } },
 			size = { Percent = 50 },
 		}),
 	},
-	{
-		key = "n",
-		mods = "CTRL",
-		action = act.SpawnTab("CurrentPaneDomain"),
-	},
-	{
-		key = "q",
-		mods = "CTRL",
-		action = act.CloseCurrentTab({ confirm = false }),
-	},
-	{
-		key = "h",
-		mods = "CTRL",
-		action = act.ActivateTabRelative(-1),
-	},
-	{
-		key = "l",
-		mods = "CTRL",
-		action = act.ActivateTabRelative(1),
-	},
-	{
-		key = "h",
-		mods = "CTRL|SHIFT",
-		action = act.MoveTabRelative(-1),
-	},
-	{
-		key = "l",
-		mods = "CTRL|SHIFT",
-		action = act.MoveTabRelative(1),
-	},
+	{ key = "w", mods = "SUPER", action = act.CloseCurrentTab({ confirm = false }) },
+	{ key = "h", mods = "SUPER", action = act.ActivateTabRelative(-1) },
+	{ key = "l", mods = "SUPER", action = act.ActivateTabRelative(1) },
+	{ key = "h", mods = "SUPER|SHIFT", action = act.MoveTabRelative(-1) },
+	{ key = "l", mods = "SUPER|SHIFT", action = act.MoveTabRelative(1) },
+	{ key = "j", mods = "SUPER", action = act.ActivatePaneDirection("Next") },
+	{ key = "k", mods = "SUPER", action = act.ActivatePaneDirection("Prev") },
 }
 
 return config

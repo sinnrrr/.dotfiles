@@ -5,7 +5,7 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Change Ctrl + Shift + Option + h/j/k/l to text selection arrows",
+            "description": "Vim select",
             "manipulators": [
               {
                 "from": { "key_code": "h", "modifiers": { "mandatory": ["control", "shift", "option"] } },
@@ -30,7 +30,7 @@
             ]
           },
           {
-            "description": "Change Shift + Option + h/j/k/l to Arrows",
+            "description": "Vim arrows",
             "manipulators": [
               {
                 "from": { "key_code": "h", "modifiers": { "mandatory": ["option", "shift"] } },
@@ -55,7 +55,7 @@
             ]
           },
           {
-            "description": "Caps Lock: Esc when tapped, Hyper (Cmd+Ctrl+Option) when held. Hyper+Tab is Cmd+Tab, Hyper+Backspace is Cmd+Q, Hyper+W is Cmd+W",
+            "description": "Caps Lock to Esc and Hyper",
             "manipulators": [
               {
                 "type": "basic",
@@ -83,7 +83,7 @@
             ]
           },
           {
-            "description": "PC-style Ctrl shortcuts outside WezTerm and Universal Control: Ctrl+C/V/X/Z/Y/A/S/F/T/W/R/N as Cmd, Ctrl+Backspace/Delete/Left/Right as Option",
+            "description": "PC-style Ctrl shortcuts",
             "manipulators": [
               {
                 "type": "basic",
@@ -135,50 +135,14 @@
               },
               {
                 "type": "basic",
-                "from": { "key_code": "t", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
+                "from": { "key_code": "n", "modifiers": { "mandatory": ["control"] } },
                 "to": [{ "key_code": "t", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "w", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "w", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "r", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "r", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "n", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "n", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [{ "bundle_identifiers": ["^org\\.mozilla\\.firefox$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_if" }]
               },
               {
                 "type": "basic",
                 "from": { "key_code": "delete_or_backspace", "modifiers": { "mandatory": ["control"] } },
                 "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "delete_forward", "modifiers": { "mandatory": ["control"] } },
-                "to": [{ "key_code": "delete_forward", "modifiers": ["left_option"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "left_arrow", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "left_arrow", "modifiers": ["left_option"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "right_arrow", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "right_arrow", "modifiers": ["left_option"] }],
                 "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
               }
             ]

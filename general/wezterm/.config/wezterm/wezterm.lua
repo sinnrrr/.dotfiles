@@ -112,6 +112,11 @@ config.keys = {
 		action = act.SpawnTab("CurrentPaneDomain"),
 	},
 	{
+		key = "n",
+		mods = "SUPER",
+		action = act.SpawnTab("CurrentPaneDomain"),
+	},
+	{
 		key = "q",
 		mods = "CTRL",
 		action = act.CloseCurrentTab({ confirm = false }),

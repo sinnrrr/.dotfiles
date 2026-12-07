@@ -83,7 +83,7 @@
             ]
           },
           {
-            "description": "PC-style Ctrl shortcuts outside WezTerm: Ctrl+C/V/X/Z/Y/A/S/F/T/W/L/R/N as Cmd, Ctrl+Backspace/Delete/Left/Right as Option",
+            "description": "PC-style Ctrl shortcuts outside WezTerm: Ctrl+C/V/X/Z/Y/A/S/F/T/W/R/N as Cmd, Ctrl+Backspace/Delete/Left/Right as Option",
             "manipulators": [
               {
                 "type": "basic",
@@ -143,12 +143,6 @@
                 "type": "basic",
                 "from": { "key_code": "w", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
                 "to": [{ "key_code": "w", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$"], "type": "frontmost_application_unless" }]
-              },
-              {
-                "type": "basic",
-                "from": { "key_code": "l", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "l", "modifiers": ["left_command"] }],
                 "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$"], "type": "frontmost_application_unless" }]
               },
               {

@@ -117,6 +117,18 @@ config.keys = {
 		action = act.SpawnTab("CurrentPaneDomain"),
 	},
 	{
+		key = "c",
+		mods = "SUPER",
+		action = wezterm.action_callback(function(window, pane)
+			if window:get_selection_text_for_pane(pane) ~= "" then
+				window:perform_action(act.CopyTo("Clipboard"), pane)
+				window:perform_action(act.ClearSelection, pane)
+			else
+				window:perform_action(act.SendKey({ key = "c", mods = "CTRL" }), pane)
+			end
+		end),
+	},
+	{
 		key = "q",
 		mods = "CTRL",
 		action = act.CloseCurrentTab({ confirm = false }),

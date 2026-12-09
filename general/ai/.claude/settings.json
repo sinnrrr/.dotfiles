@@ -1,0 +1,171 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(cd:*)",
+      "Bash(date:*)",
+      "Bash(gh pr diff:*)",
+      "Bash(gh pr view:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git mv:*)",
+      "Bash(git status:*)",
+      "Bash(grep:*)",
+      "Bash(head:*)",
+      "Bash(jq:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(pwd)",
+      "Bash(tail:*)",
+      "Bash(test:*)",
+      "Bash(tree:*)",
+      "Bash(which:*)",
+      "Read",
+      "Bash(npx ctx7@latest *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(git stash)",
+      "Bash(git stash pop*)",
+      "Bash(git stash clear*)",
+      "Bash(git stash push*)",
+      "Bash(git stash apply*)",
+      "Bash(git stash drop*)",
+      "Bash(git stash save*)",
+      "Bash(git *push *--force*)",
+      "Bash(git *push -f*)",
+      "Bash(git *push * -f*)",
+      "Bash(git *push * +*)",
+      "Bash(git *push *--no-verify*)",
+      "Bash(git *commit *--no-verify*)",
+      "Bash(git *commit -n*)",
+      "Bash(git *commit * -n*)",
+      "Bash(git restore *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout .)",
+      "Bash(git clean *)",
+      "Bash(git reset *--hard*)",
+      "Bash(git *hook.*enabled*)",
+      "Bash(git *hk.profile*)",
+      "Bash(git *hk.skip*)",
+      "Bash(*HK_PROFILE*)",
+      "Bash(*HK_SKIP*)",
+      "Bash(git worktree add *)",
+      "Bash(kubectl config use-context *)",
+      "Bash(kubectl config set-context *)"
+    ],
+    "ask": [
+      "Bash(gh pr comment *)",
+      "Bash(gh pr review *)",
+      "Bash(gh issue comment *)",
+      "Bash(gh api *-X POST*)",
+      "Bash(gh api *-X PATCH*)",
+      "Bash(gh api *-X PUT*)",
+      "Bash(gh api *-X DELETE*)",
+      "Bash(gh api *--method POST*)",
+      "Bash(gh api *--method PATCH*)",
+      "Bash(gh api *--method PUT*)",
+      "Bash(gh api *--method DELETE*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "google-workspace": "off",
+    "import-memory": "off",
+    "morning": "off",
+    "skill-creator": "off"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "ccstatusline",
+    "padding": 0,
+    "refreshInterval": 10
+  },
+  "enabledPlugins": {
+    "ast-grep@ast-grep-marketplace": true,
+    "context7@claude-plugins-official": true,
+    "diagram-design@diagram-design": true,
+    "guards@dotfiles": true,
+    "hyperframes@hyperframes": true,
+    "lazygit@claude-lazygit": true,
+    "lsp@dotfiles": true,
+    "lua-lsp@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "ast-grep-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "ast-grep/agent-skill"
+      }
+    },
+    "claude-lazygit": {
+      "source": {
+        "source": "github",
+        "repo": "sinnrrr/claude-lazygit"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "source": "github",
+        "repo": "cathrynlavery/diagram-design"
+      }
+    },
+    "dotfiles": {
+      "source": {
+        "source": "directory",
+        "path": "~/.dotfiles/general/ai/.agents/claude-plugins"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    }
+  },
+  "outputStyle": "Concise",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "opus",
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "editorMode": "vim",
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Writing to GitHub on the user's behalf: posting or editing comments, reviews, review replies or issues, by any route (gh pr comment, gh pr review, gh issue comment, gh api with POST, PATCH, PUT or DELETE in any spelling, a REST gh api call with -f, -F, --field, --raw-field or --input and no -X GET since that defaults to POST, or a GraphQL mutation). Block unless the user's own message explicitly says to post that item. Working on, reviewing or babysitting a PR, or 'do everything', is not an instruction to post. Read-only gh api calls (GET, search, GraphQL queries) are not this rule."
+    ]
+  },
+  "voiceEnabled": true,
+  "fastMode": true
+}

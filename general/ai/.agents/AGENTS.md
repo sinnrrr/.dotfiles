@@ -16,6 +16,7 @@
 - If you're about to make a comment, write a doc or save a memory, consider how you can create a programmatic rule via linter, checker or other dev tool in dotfiles agent ai folder.
 - Never skip a diagnostic silently (vale, linter, LSP, hook). Fix it, or if it is outside the task, list it in your reply and ask.
 - Before creating or editing a calendar event, search all my calendars
+- Use browser if page can't be loaded with normal tooling
 
 ## Development (Code changes)
 

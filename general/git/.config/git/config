@@ -40,3 +40,5 @@
 [hook "secrets"]
 	event = pre-commit
 	command = gitleaks git --pre-commit --staged --no-banner --redact --log-level warn
+[filter "jsonsort"]
+	clean = jq -S .

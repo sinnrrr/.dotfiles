@@ -1,0 +1,6 @@
+general/ai/.claude/settings.json filter=jsonsort
+general/ai/.claude/keybindings.json filter=jsonsort
+general/ai/.config/ccstatusline/settings.json filter=jsonsort
+macos/karabiner/.config/karabiner/karabiner.json filter=jsonsort
+macos/linearmouse/.config/linearmouse/linearmouse.json filter=jsonsort
+macos/brew/.config/homebrew/trust.json filter=jsonsort

@@ -1,5 +1,7 @@
 {
-  "global": { "show_in_menu_bar": false },
+  "global": {
+    "show_in_menu_bar": false
+  },
   "profiles": [
     {
       "complex_modifications": {
@@ -8,23 +10,91 @@
             "description": "Vim select",
             "manipulators": [
               {
-                "from": { "key_code": "h", "modifiers": { "mandatory": ["control", "shift", "option"] } },
-                "to": [{ "key_code": "left_arrow", "modifiers": ["shift", "option"] }],
+                "from": {
+                  "key_code": "h",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift",
+                      "option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow",
+                    "modifiers": [
+                      "shift",
+                      "option"
+                    ]
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "j", "modifiers": { "mandatory": ["control", "shift", "option"] } },
-                "to": [{ "key_code": "down_arrow", "modifiers": ["shift", "option"] }],
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift",
+                      "option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow",
+                    "modifiers": [
+                      "shift",
+                      "option"
+                    ]
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "k", "modifiers": { "mandatory": ["control", "shift", "option"] } },
-                "to": [{ "key_code": "up_arrow", "modifiers": ["shift", "option"] }],
+                "from": {
+                  "key_code": "k",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift",
+                      "option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow",
+                    "modifiers": [
+                      "shift",
+                      "option"
+                    ]
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "l", "modifiers": { "mandatory": ["control", "shift", "option"] } },
-                "to": [{ "key_code": "right_arrow", "modifiers": ["shift", "option"] }],
+                "from": {
+                  "key_code": "l",
+                  "modifiers": {
+                    "mandatory": [
+                      "control",
+                      "shift",
+                      "option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow",
+                    "modifiers": [
+                      "shift",
+                      "option"
+                    ]
+                  }
+                ],
                 "type": "basic"
               }
             ]
@@ -33,23 +103,71 @@
             "description": "Vim arrows",
             "manipulators": [
               {
-                "from": { "key_code": "h", "modifiers": { "mandatory": ["option", "shift"] } },
-                "to": [{ "key_code": "left_arrow" }],
+                "from": {
+                  "key_code": "h",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "left_arrow"
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "j", "modifiers": { "mandatory": ["option", "shift"] } },
-                "to": [{ "key_code": "down_arrow" }],
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "down_arrow"
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "k", "modifiers": { "mandatory": ["option", "shift"] } },
-                "to": [{ "key_code": "up_arrow" }],
+                "from": {
+                  "key_code": "k",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "up_arrow"
+                  }
+                ],
                 "type": "basic"
               },
               {
-                "from": { "key_code": "l", "modifiers": { "mandatory": ["option", "shift"] } },
-                "to": [{ "key_code": "right_arrow" }],
+                "from": {
+                  "key_code": "l",
+                  "modifiers": {
+                    "mandatory": [
+                      "option",
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "right_arrow"
+                  }
+                ],
                 "type": "basic"
               }
             ]
@@ -58,27 +176,96 @@
             "description": "Caps Lock to Esc and Hyper",
             "manipulators": [
               {
-                "type": "basic",
-                "from": { "key_code": "caps_lock", "modifiers": { "optional": ["any"] } },
-                "to": [{ "set_caps_lock_led": "off" }, { "key_code": "left_command", "modifiers": ["left_control", "left_option"] }],
-                "to_if_alone": [{ "key_code": "escape" }],
-                "to_if_other_key_pressed": [
-                  { "other_keys": [{ "key_code": "tab", "modifiers": { "optional": ["any"] } }], "to": [{ "key_code": "left_command" }] }
+                "from": {
+                  "key_code": "caps_lock",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "parameters": {
+                  "basic.to_if_alone_timeout_milliseconds": 250
+                },
+                "to": [
+                  {
+                    "set_caps_lock_led": "off"
+                  },
+                  {
+                    "key_code": "left_command",
+                    "modifiers": [
+                      "left_control",
+                      "left_option"
+                    ]
+                  }
                 ],
-                "parameters": { "basic.to_if_alone_timeout_milliseconds": 250 }
+                "to_if_alone": [
+                  {
+                    "key_code": "escape"
+                  }
+                ],
+                "to_if_other_key_pressed": [
+                  {
+                    "other_keys": [
+                      {
+                        "key_code": "tab",
+                        "modifiers": {
+                          "optional": [
+                            "any"
+                          ]
+                        }
+                      }
+                    ],
+                    "to": [
+                      {
+                        "key_code": "left_command"
+                      }
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
                 "from": {
                   "key_code": "delete_or_backspace",
-                  "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] }
+                  "modifiers": {
+                    "mandatory": [
+                      "left_command",
+                      "left_control",
+                      "left_option"
+                    ]
+                  }
                 },
-                "to": [{ "key_code": "q", "modifiers": ["left_command"] }]
+                "to": [
+                  {
+                    "key_code": "q",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "w", "modifiers": { "mandatory": ["left_command", "left_control", "left_option"] } },
-                "to": [{ "key_code": "w", "modifiers": ["left_command"] }]
+                "from": {
+                  "key_code": "w",
+                  "modifiers": {
+                    "mandatory": [
+                      "left_command",
+                      "left_control",
+                      "left_option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "w",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               }
             ]
           },
@@ -86,90 +273,410 @@
             "description": "PC-style Ctrl shortcuts",
             "manipulators": [
               {
-                "type": "basic",
-                "from": { "key_code": "c", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "c", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "c",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "c",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "v", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "v", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "v",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "v",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "x", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "x", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "x",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "x",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "z", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "z", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "z",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "z",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "y", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "z", "modifiers": ["left_command", "left_shift"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "y",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "z",
+                    "modifiers": [
+                      "left_command",
+                      "left_shift"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "a", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "a", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "a",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "a",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "s", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "s", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "s",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "s",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "f", "modifiers": { "mandatory": ["control"], "optional": ["shift"] } },
-                "to": [{ "key_code": "f", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "f",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ],
+                    "optional": [
+                      "shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "f",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "n", "modifiers": { "mandatory": ["control"] } },
-                "to": [{ "key_code": "t", "modifiers": ["left_command"] }],
-                "conditions": [{ "bundle_identifiers": ["^org\\.mozilla\\.firefox$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_if" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^org\\.mozilla\\.firefox$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ],
+                "from": {
+                  "key_code": "n",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "t",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "type": "basic"
               },
               {
-                "type": "basic",
-                "from": { "key_code": "delete_or_backspace", "modifiers": { "mandatory": ["control"] } },
-                "to": [{ "key_code": "delete_or_backspace", "modifiers": ["left_option"] }],
-                "conditions": [{ "bundle_identifiers": ["^com\\.github\\.wez\\.wezterm$", "^com\\.apple\\.universalcontrol$"], "type": "frontmost_application_unless" }]
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "^com\\.github\\.wez\\.wezterm$",
+                      "^com\\.apple\\.universalcontrol$"
+                    ],
+                    "type": "frontmost_application_unless"
+                  }
+                ],
+                "from": {
+                  "key_code": "delete_or_backspace",
+                  "modifiers": {
+                    "mandatory": [
+                      "control"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "delete_or_backspace",
+                    "modifiers": [
+                      "left_option"
+                    ]
+                  }
+                ],
+                "type": "basic"
               }
             ]
           }
         ]
       },
       "devices": [
-        { "identifiers": { "is_keyboard": true, "product_id": 641, "vendor_id": 1452 }, "manipulate_caps_lock_led": false },
         {
-          "identifiers": { "is_keyboard": true, "is_pointing_device": true, "product_id": 12870, "vendor_id": 6645 },
+          "identifiers": {
+            "is_keyboard": true,
+            "product_id": 641,
+            "vendor_id": 1452
+          },
+          "manipulate_caps_lock_led": false
+        },
+        {
+          "identifiers": {
+            "is_keyboard": true,
+            "is_pointing_device": true,
+            "product_id": 12870,
+            "vendor_id": 6645
+          },
           "ignore": false,
           "simple_modifications": [
-            { "from": { "apple_vendor_top_case_key_code": "keyboard_fn" }, "to": [{ "apple_vendor_top_case_key_code": "keyboard_fn" }] },
-            { "from": { "key_code": "left_control" }, "to": [{ "key_code": "left_control" }] }
+            {
+              "from": {
+                "apple_vendor_top_case_key_code": "keyboard_fn"
+              },
+              "to": [
+                {
+                  "apple_vendor_top_case_key_code": "keyboard_fn"
+                }
+              ]
+            },
+            {
+              "from": {
+                "key_code": "left_control"
+              },
+              "to": [
+                {
+                  "key_code": "left_control"
+                }
+              ]
+            }
           ]
         }
       ],
       "name": "Default profile",
       "selected": true,
       "simple_modifications": [
-        { "from": { "apple_vendor_top_case_key_code": "keyboard_fn" }, "to": [{ "key_code": "left_control" }] },
-        { "from": { "key_code": "left_command" }, "to": [{ "key_code": "left_option" }] },
-        { "from": { "key_code": "left_control" }, "to": [{ "apple_vendor_top_case_key_code": "keyboard_fn" }] },
-        { "from": { "key_code": "left_option" }, "to": [{ "key_code": "left_command" }] },
-        { "from": { "key_code": "right_option" }, "to": [{ "key_code": "backslash" }] }
+        {
+          "from": {
+            "apple_vendor_top_case_key_code": "keyboard_fn"
+          },
+          "to": [
+            {
+              "key_code": "left_control"
+            }
+          ]
+        },
+        {
+          "from": {
+            "key_code": "left_command"
+          },
+          "to": [
+            {
+              "key_code": "left_option"
+            }
+          ]
+        },
+        {
+          "from": {
+            "key_code": "left_control"
+          },
+          "to": [
+            {
+              "apple_vendor_top_case_key_code": "keyboard_fn"
+            }
+          ]
+        },
+        {
+          "from": {
+            "key_code": "left_option"
+          },
+          "to": [
+            {
+              "key_code": "left_command"
+            }
+          ]
+        },
+        {
+          "from": {
+            "key_code": "right_option"
+          },
+          "to": [
+            {
+              "key_code": "backslash"
+            }
+          ]
+        }
       ],
-      "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+      "virtual_hid_keyboard": {
+        "keyboard_type_v2": "ansi"
+      }
     }
   ]
 }

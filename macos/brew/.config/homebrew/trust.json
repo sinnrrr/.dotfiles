@@ -1,4 +1,7 @@
 {
+  "trustedcasks": [
+    "https://github.com/yazinsai/openoats/openoats"
+  ],
   "trustedformulae": [
     "coleam00/archon/archon",
     "raine/claude-history/claude-history"
@@ -7,8 +10,5 @@
     "mhaeuser/mhaeuser",
     "nikitabobko/tap",
     "rcmdnk/file"
-  ],
-  "trustedcasks": [
-    "https://github.com/yazinsai/openoats/openoats"
   ]
 }

@@ -1,41 +1,41 @@
 {
-  "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
   "$docs": "https://code.claude.com/docs/en/keybindings",
+  "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
   "bindings": [
     {
-      "context": "Chat",
       "bindings": {
-        "ctrl+x ctrl+p": "chat:imagePaste",
-        "ctrl+v": null,
         "ctrl+g": "command:lazygit",
+        "ctrl+v": null,
+        "ctrl+x ctrl+p": "chat:imagePaste",
         "meta+d": "abovePrompt:focus",
         "meta+m": "chat:modelPicker",
-        "meta+s": "chat:stash",
-        "meta+r": "command:resume"
-      }
+        "meta+r": "command:resume",
+        "meta+s": "chat:stash"
+      },
+      "context": "Chat"
     },
     {
-      "context": "ModelPicker",
       "bindings": {
+        "enter": "modelPicker:thisSessionOnly",
         "h": "modelPicker:decreaseEffort",
-        "l": "modelPicker:increaseEffort",
-        "enter": "modelPicker:thisSessionOnly"
-      }
+        "l": "modelPicker:increaseEffort"
+      },
+      "context": "ModelPicker"
     },
     {
-      "context": "EffortSlider",
       "bindings": {
         "h": "effortSlider:decreaseEffort",
         "l": "effortSlider:increaseEffort"
-      }
+      },
+      "context": "EffortSlider"
     },
     {
-      "context": "Pane",
       "bindings": {
-        "q": "pane:close",
         "meta+left": "pane:grow",
-        "meta+right": "pane:shrink"
-      }
+        "meta+right": "pane:shrink",
+        "q": "pane:close"
+      },
+      "context": "Pane"
     }
   ]
 }

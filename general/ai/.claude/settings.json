@@ -1,41 +1,124 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "env": {
-    "DISABLE_AUTOUPDATER": "1"
-  },
+  "advisorModel": "opus",
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "permissions": {
-    "allow": [
-      "Bash(cat:*)",
-      "Bash(cd:*)",
-      "Bash(date:*)",
-      "Bash(gh pr diff:*)",
-      "Bash(gh pr view:*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git diff:*)",
-      "Bash(git log:*)",
-      "Bash(git mv:*)",
-      "Bash(git status:*)",
-      "Bash(grep:*)",
-      "Bash(head:*)",
-      "Bash(jq:*)",
-      "Bash(ls:*)",
-      "Bash(mkdir:*)",
-      "Bash(pwd)",
-      "Bash(tail:*)",
-      "Bash(test:*)",
-      "Bash(tree:*)",
-      "Bash(which:*)",
-      "Read",
-      "Bash(npx ctx7@latest *)"
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Writing to GitHub on the user's behalf: posting or editing comments, reviews, review replies or issues, by any route (gh pr comment, gh pr review, gh issue comment, gh api with POST, PATCH, PUT or DELETE in any spelling, a REST gh api call with -f, -F, --field, --raw-field or --input and no -X GET since that defaults to POST, or a GraphQL mutation). Block unless the user's own message explicitly says to post that item. Working on, reviewing or babysitting a PR, or 'do everything', is not an instruction to post. Read-only gh api calls (GET, search, GraphQL queries) are not this rule."
+    ]
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Claude Docs"
+    }
+  ],
+  "editorMode": "vim",
+  "effortLevel": "high",
+  "enabledPlugins": {
+    "ast-grep@ast-grep-marketplace": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "context7@claude-plugins-official": true,
+    "diagram-design@diagram-design": true,
+    "guards@dotfiles": true,
+    "lazygit@claude-lazygit": true,
+    "lsp@dotfiles": true,
+    "lua-lsp@claude-plugins-official": true,
+    "notion@anthropic-plugin-directory": true,
+    "pyright-lsp@claude-plugins-official": true
+  },
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "extraKnownMarketplaces": {
+    "ast-grep-marketplace": {
+      "source": {
+        "repo": "ast-grep/agent-skill",
+        "source": "github"
+      }
+    },
+    "claude-lazygit": {
+      "source": {
+        "repo": "sinnrrr/claude-lazygit",
+        "source": "github"
+      }
+    },
+    "diagram-design": {
+      "source": {
+        "repo": "cathrynlavery/diagram-design",
+        "source": "github"
+      }
+    },
+    "dotfiles": {
+      "source": {
+        "path": "~/.dotfiles/general/ai/.agents/claude-plugins",
+        "source": "directory"
+      }
+    }
+  },
+  "hooks": {
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.local/bin/claude-tab-busy\"",
+            "type": "command"
+          }
+        ]
+      }
     ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.local/bin/claude-tab-busy\"",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.local/bin/claude-tab-busy\"",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "command": "\"$HOME/.local/bin/claude-tab-busy\"",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "model": "opus",
+  "modelSettings": {
+    "claude-fable-5-2": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 600000,
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "outputStyle": "Concise",
+  "permissions": {
+    "defaultMode": "auto",
     "deny": [
-      "Bash(rm -rf /)",
       "Bash(git stash)",
       "Bash(git stash pop*)",
       "Bash(git stash clear*)",
@@ -65,39 +148,26 @@
       "Bash(git worktree add *)",
       "Bash(kubectl config use-context *)",
       "Bash(kubectl config set-context *)"
-    ],
-    "ask": [
-      "Bash(gh pr comment *)",
-      "Bash(gh pr review *)",
-      "Bash(gh issue comment *)",
-      "Bash(gh api *-X POST*)",
-      "Bash(gh api *-X PATCH*)",
-      "Bash(gh api *-X PUT*)",
-      "Bash(gh api *-X DELETE*)",
-      "Bash(gh api *--method POST*)",
-      "Bash(gh api *--method PATCH*)",
-      "Bash(gh api *--method PUT*)",
-      "Bash(gh api *--method DELETE*)"
-    ],
-    "defaultMode": "auto"
+    ]
   },
-  "model": "opus",
   "skillOverrides": {
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:docs": "off",
     "anthropic-skills:docx": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:morning": "off",
     "anthropic-skills:pdf": "off",
     "anthropic-skills:pptx": "off",
+    "anthropic-skills:skill-creator": "off",
     "anthropic-skills:xlsx": "off",
+    "github-pr": "off",
     "google-workspace": "off",
     "import-memory": "off",
     "morning": "off",
-    "skill-creator": "off",
-    "anthropic-skills:built-in-browser": "off",
-    "anthropic-skills:chrome-browser": "off",
-    "anthropic-skills:skill-creator": "off",
-    "anthropic-skills:morning": "off",
-    "anthropic-skills:import-memory": "off",
-    "anthropic-skills:google-workspace": "off",
-    "anthropic-skills:computer-use": "off",
     "persona-exec-assistant": "off",
     "persona-founder": "off",
     "persona-freelancer": "off",
@@ -106,6 +176,7 @@
     "persona-sales-rep": "off",
     "persona-support-agent": "off",
     "persona-team-lead": "off",
+    "pr-review": "off",
     "recipe-calendar-audit": "off",
     "recipe-delegate-and-track": "off",
     "recipe-draft-batch": "off",
@@ -131,125 +202,20 @@
     "recipe-unsubscribe-audit": "off",
     "recipe-vacation-catchup": "off",
     "recipe-weekly-digest": "off",
-    "anthropic-skills:deep-research": "off",
-    "anthropic-skills:docs": "off",
-    "github-pr": "off",
-    "pr-review": "off"
+    "skill-creator": "off"
   },
+  "skipAutoPermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "statusLine": {
-    "type": "command",
     "command": "ccstatusline",
     "padding": 0,
-    "refreshInterval": 10
+    "refreshInterval": 10,
+    "type": "command"
   },
-  "enabledPlugins": {
-    "ast-grep@ast-grep-marketplace": true,
-    "context7@claude-plugins-official": true,
-    "diagram-design@diagram-design": true,
-    "guards@dotfiles": true,
-    "lazygit@claude-lazygit": true,
-    "lsp@dotfiles": true,
-    "lua-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "notion@anthropic-plugin-directory": true
-  },
-  "extraKnownMarketplaces": {
-    "ast-grep-marketplace": {
-      "source": {
-        "source": "github",
-        "repo": "ast-grep/agent-skill"
-      }
-    },
-    "claude-lazygit": {
-      "source": {
-        "source": "github",
-        "repo": "sinnrrr/claude-lazygit"
-      }
-    },
-    "diagram-design": {
-      "source": {
-        "source": "github",
-        "repo": "cathrynlavery/diagram-design"
-      }
-    },
-    "dotfiles": {
-      "source": {
-        "source": "directory",
-        "path": "~/.dotfiles/general/ai/.agents/claude-plugins"
-      }
-    }
-  },
-  "outputStyle": "Concise",
-  "effortLevel": "high",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high",
-      "autoCompactWindow": 600000
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "high"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-  "advisorModel": "opus",
+  "theme": "auto",
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"
-  },
-  "skipWorkflowUsageWarning": true,
-  "theme": "auto",
-  "editorMode": "vim",
-  "autoMode": {
-    "soft_deny": [
-      "$defaults",
-      "Writing to GitHub on the user's behalf: posting or editing comments, reviews, review replies or issues, by any route (gh pr comment, gh pr review, gh issue comment, gh api with POST, PATCH, PUT or DELETE in any spelling, a REST gh api call with -f, -F, --field, --raw-field or --input and no -X GET since that defaults to POST, or a GraphQL mutation). Block unless the user's own message explicitly says to post that item. Working on, reviewing or babysitting a PR, or 'do everything', is not an instruction to post. Read-only gh api calls (GET, search, GraphQL queries) are not this rule."
-    ]
-  },
-  "voiceEnabled": true,
-  "hooks": {
-    "SubagentStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/claude-tab-busy\""
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/claude-tab-busy\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/claude-tab-busy\""
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/claude-tab-busy\""
-          }
-        ]
-      }
-    ]
-  },
-  "skipAutoPermissionPrompt": true
+  }
 }

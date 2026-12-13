@@ -1,97 +1,97 @@
 {
-  "version": 4,
+  "colorLevel": 1,
+  "compactThreshold": 60,
+  "flexMode": "full-minus-40",
+  "gitCacheTtlSeconds": 5,
+  "globalBold": false,
+  "inheritSeparatorColors": false,
+  "installation": {
+    "method": "self-managed"
+  },
   "lines": [
     [
       {
-        "id": "1",
-        "type": "current-working-dir",
         "color": "white",
-        "rawValue": true,
+        "id": "1",
         "metadata": {
           "fishStyle": "true",
           "linkTo": "file"
-        }
+        },
+        "rawValue": true,
+        "type": "current-working-dir"
       },
       {
         "id": "2",
         "type": "separator"
       },
       {
-        "id": "3",
-        "type": "model",
         "color": "brightGreen",
-        "rawValue": true
+        "id": "3",
+        "rawValue": true,
+        "type": "model"
       },
       {
         "id": "4",
         "type": "separator"
       },
       {
-        "id": "5",
-        "type": "thinking-effort",
         "color": "magenta",
-        "rawValue": true
+        "id": "5",
+        "rawValue": true,
+        "type": "thinking-effort"
       },
       {
         "id": "6",
         "type": "separator"
       },
       {
-        "id": "7",
-        "type": "context-length",
         "color": "brightBlue",
-        "rawValue": true
+        "id": "7",
+        "rawValue": true,
+        "type": "context-length"
       },
       {
         "id": "8",
         "type": "separator"
       },
       {
-        "id": "9",
-        "type": "session-cost",
         "color": "green",
-        "rawValue": true
+        "id": "9",
+        "rawValue": true,
+        "type": "session-cost"
       },
       {
         "id": "10",
         "type": "separator"
       },
       {
-        "id": "11",
-        "type": "session-usage",
         "color": "cyan",
+        "id": "11",
         "metadata": {
           "hide": "no-data"
         },
         "numberFormat": {
           "style": "whole"
-        }
+        },
+        "type": "session-usage"
       }
     ],
     [],
     []
   ],
-  "flexMode": "full-minus-40",
-  "compactThreshold": 60,
-  "colorLevel": 1,
-  "inheritSeparatorColors": false,
-  "globalBold": false,
-  "gitCacheTtlSeconds": 5,
   "minimalistMode": false,
   "powerline": {
+    "autoAlign": false,
+    "continueThemeAcrossLines": false,
     "enabled": false,
-    "separators": [
-      ""
-    ],
+    "endCaps": [],
     "separatorInvertBackground": [
       false
     ],
-    "startCaps": [],
-    "endCaps": [],
-    "autoAlign": false,
-    "continueThemeAcrossLines": false
+    "separators": [
+      ""
+    ],
+    "startCaps": []
   },
-  "installation": {
-    "method": "self-managed"
-  }
+  "version": 4
 }

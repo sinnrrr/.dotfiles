@@ -8,8 +8,6 @@ gh auth login   # for the private layer
 cz apply        # clones the private repo into ~/.dotfiles/local, then applies both
 ```
 
-Layout: `home/` is the chezmoi source (`.chezmoiroot`). `~/.dotfiles/local` is a private second source with its own `home/` and `fragments/`. Day to day: `cz diff`, `cz apply`. `cz` runs chezmoi for the public repo, then `czl` (chezmoi for the private repo). For one file, use `chezmoi` or `czl` directly, for example `chezmoi re-add <file>`. For files the apps rewrite (Claude, Hermes, Karabiner), run `cz diff`, edit the fragment by hand (or with a coding agent), then commit.
-
 <details>
 <summary>😁 No Neovim</summary>
 
@@ -37,11 +35,13 @@ I used zsh with [**powerlevel10k**](https://github.com/romkatv/powerlevel10k) an
 
 
 <details>
-<summary>🙆 chezmoi, but no ansible</summary>
+<summary>🙆 chezmoi (rip stow)</summary>
 
-Started with shell scripts and [**stow**](https://www.gnu.org/software/stow/). It broke down on files that apps rewrite themselves (Claude Code, Hermes, Karabiner) and on a general layer plus a private per-machine layer merged into one file.
+Used shell scripts and [**stow**](https://www.gnu.org/software/stow/) for years. Just symlinks, 0 vendor lock in, native to UNIX philosophy (GNU). Loved it.
 
-[**chezmoi**](https://www.chezmoi.io/) does that with built-ins: `modify_` templates own only the keys I care about, `run_onchange_` scripts replace the install script. Still one binary, still plain files.
+But apps like Claude Code or Karabiner rewrite their own configs, and I wanted a general config plus a private per-machine one merged into a single file. Stow just can't do that.
+
+[**chezmoi**](https://www.chezmoi.io/) can, with built-ins. Still one binary, still plain files. And `cz diff` before every apply, so nothing breaks out of nowhere.
 </details>
 
 <details>

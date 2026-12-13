@@ -17,6 +17,8 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 automatically-unhide-macos-hidden-apps = true
 
+experimental-native-tabs = true
+
 [exec.env-vars]
 # ${PATH} at login can be just ~/.local/bin, so list system+brew dirs explicitly
 # or exec'd commands can't find /usr/bin/open.

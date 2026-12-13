@@ -17,6 +17,7 @@
 - Never skip a diagnostic silently (vale, linter, LSP, hook). Fix it, or if it is outside the task, list it in your reply and ask.
 - Before creating or editing a calendar event, search all my calendars
 - Use browser if page can't be loaded with normal tooling
+- When searching tools, use context7, gh cli sorted by stars and web search
 
 ## Development (Code changes)
 

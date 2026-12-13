@@ -1,0 +1,13 @@
+{{- /* Runs only when applying to the real home (never in a sandbox). */ -}}
+{{ if eq .chezmoi.destDir .chezmoi.homeDir -}}
+#!/bin/bash
+set -euo pipefail
+echo "==> Opening background apps"
+
+pgrep -q "Karabiner" || open -a "Karabiner-Elements"
+pgrep -q "AeroSpace" || open -a "AeroSpace"
+pgrep -q "Thaw" || open -a "Thaw"
+pgrep -q "LinearMouse" || open -a "LinearMouse"
+pgrep -q "BetterDisplay" || open -a "BetterDisplay"
+pgrep -q "wezterm-gui" || open -a "WezTerm"
+{{ end -}}

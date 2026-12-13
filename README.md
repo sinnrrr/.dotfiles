@@ -3,9 +3,12 @@
 <img src="https://i.imgur.com/rdkAsQ0.png" />
 
 ```bash
-git clone https://github.com/sinnrrr/.dotfiles/ ~/.dotfiles
-cd ~/.dotfiles && ./my.sh init
+sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin init --apply --source ~/.dotfiles sinnrrr
+gh auth login   # for the private layer
+cz apply        # clones the private repo into ~/.dotfiles/local, then applies both
 ```
+
+Layout: `home/` is the chezmoi source (`.chezmoiroot`). `~/.dotfiles/local` is a private second source with its own `home/` and `fragments/`. Day to day: `cz diff`, `cz apply`. `cz` runs chezmoi for the public repo, then `czl` (chezmoi for the private repo). For one file, use `chezmoi` or `czl` directly, for example `chezmoi re-add <file>`. For files the apps rewrite (Claude, Hermes, Karabiner), run `cz diff`, edit the fragment by hand (or with a coding agent), then commit.
 
 <details>
 <summary>😁 No Neovim</summary>
@@ -34,11 +37,11 @@ I used zsh with [**powerlevel10k**](https://github.com/romkatv/powerlevel10k) an
 
 
 <details>
-<summary>🙆 No chezmoi, ansible, etc.</summary>
+<summary>🙆 chezmoi, but no ansible</summary>
 
-[**Chezmoi**](https://www.chezmoi.io/) looks solid. [**Ansible**](https://www.ansible.com/) has also got its own fair use cases for dotfiles. Tho, as we all know by now - it’s the abstraction layer we don’t need.
+Started with shell scripts and [**stow**](https://www.gnu.org/software/stow/). It broke down on files that apps rewrite themselves (Claude Code, Hermes, Karabiner) and on a general layer plus a private per-machine layer merged into one file.
 
-Use shell script and [**stow**](https://www.gnu.org/software/stow/)! It’s 0 vendor lock in and native to UNIX philosophy (GNU). No need to make it more complex than it should.
+[**chezmoi**](https://www.chezmoi.io/) does that with built-ins: `modify_` templates own only the keys I care about, `run_onchange_` scripts replace the install script. Still one binary, still plain files.
 </details>
 
 <details>

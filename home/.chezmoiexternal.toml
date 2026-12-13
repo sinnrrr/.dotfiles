@@ -1,0 +1,6 @@
+# Pinned to the upstream tag that was checked out as a git submodule.
+[".claude/skills/humanizer"]
+type = "archive"
+url = "https://github.com/blader/humanizer/archive/refs/tags/v5.0.0.tar.gz"
+exact = true
+stripComponents = 1

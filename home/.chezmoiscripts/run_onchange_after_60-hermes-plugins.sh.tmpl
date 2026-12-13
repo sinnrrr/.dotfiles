@@ -1,0 +1,19 @@
+{{- /* Runs only when applying to the real home (never in a sandbox). */ -}}
+{{ if eq .chezmoi.destDir .chezmoi.homeDir -}}
+#!/bin/bash
+set -euo pipefail
+echo "==> Hermes: checking plugins"
+# plugin pack hash: {{ include ".chezmoitemplates/hermes/plugins.yaml" | sha256sum }}
+
+command -v hermes >/dev/null 2>&1 || exit 0
+# Lock file made with: hermes plugins pack export --enabled-only --name sinnrrr
+# The pack installer asks for confirmation and fails on plugins that exist,
+# so it only runs when one of the pinned plugins is missing.
+pack={{ joinPath .chezmoi.sourceDir ".chezmoitemplates/hermes/plugins.yaml" | quote }}
+missing=0
+for name in $(yq '.plugins[].subdir' "$pack"); do
+  [ -d "$HOME/.hermes/plugins/$name" ] || missing=1
+done
+[ "$missing" = 1 ] || { echo "    all plugins installed"; exit 0; }
+hermes plugins pack install "$pack"
+{{ end -}}

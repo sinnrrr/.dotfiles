@@ -1,4 +1,10 @@
 .DS_Store
-/work/
-general/shell/.config/fish/fish_variables
-/macos/brew/.config/homebrew/trust.json.lock
+/local/
+
+# App-owned or installed content. Also in home/.chezmoiignore, so chezmoi never manages or deletes it.
+/home/dot_config/yazi/plugins/
+/home/dot_config/yazi/flavors/
+/home/dot_config/karabiner/automatic_backups/
+/home/dot_config/karabiner/assets/
+/home/dot_config/fish/fish_variables
+/home/dot_config/homebrew/trust.json.lock

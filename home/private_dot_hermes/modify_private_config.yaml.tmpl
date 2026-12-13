@@ -1,0 +1,53 @@
+#!/bin/bash
+{{- /*
+  ~/.hermes/config.yaml is rewritten by Hermes (about 2,500 lines with comments).
+  chezmoi's toYaml would drop the comments, so only the owned leaf values that
+  differ are assigned in place with yq. Everything else stays byte for byte.
+  Lists are leaves (replaced whole). skills.disabled and plugins.disabled are
+  unioned across the general and private fragments.
+*/}}
+{{- $own := include ".chezmoitemplates/hermes/config.yaml" | fromYaml -}}
+{{- $localFile := joinPath .local.dir "fragments/hermes-config.yaml" -}}
+{{- if stat $localFile -}}
+{{-   $local := include $localFile | fromYaml -}}
+{{-   $skills := concat (dig "skills" "disabled" list $own) (dig "skills" "disabled" list $local) | uniq -}}
+{{-   $plugins := concat (dig "plugins" "disabled" list $own) (dig "plugins" "disabled" list $local) | uniq -}}
+{{-   $own = mergeOverwrite $own $local -}}
+{{-   if $skills }}{{ $own = setValueAtPath "skills.disabled" $skills $own }}{{ end -}}
+{{-   if $plugins }}{{ $own = setValueAtPath "plugins.disabled" $plugins $own }}{{ end -}}
+{{- end }}
+set -euo pipefail
+
+live=$(cat; printf x)
+live=${live%x}
+
+# No Hermes config yet, or tools missing: leave the file as it is.
+if [ -z "$live" ] || ! command -v yq >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
+  printf '%s' "$live"
+  exit 0
+fi
+
+IFS= read -r -d '' own <<'CHEZMOI_OWNED_EOF' || true
+{{ $own | toJson }}
+CHEZMOI_OWNED_EOF
+
+# Owned leaf paths (lists count as leaves) whose live value differs.
+changes=$(printf '%s' "$live" | yq -o=json . | jq -c --argjson own "$own" '
+  . as $live
+  | [$own | paths(type != "object") | select(all(.[]; type == "string"))]
+  | map(. as $p | select(($live | getpath($p)) != ($own | getpath($p))) | {p: $p, v: ($own | getpath($p))})')
+
+if [ "$changes" = "[]" ]; then
+  printf '%s' "$live"
+  exit 0
+fi
+
+# Replacing a list drops the comments yq keeps on its first and last items
+# (Hermes puts the next section's comment there), so they are carried over.
+expr=$(printf '%s' "$changes" | jq -r 'to_entries | map(.key as $i | .value.v as $v
+  | (.value.p | map("[\(tojson)]") | join("")) as $p
+  | ".\($p) = \($v | tojson) | (.\($p) | ..) style=\"\""
+  | if ($v | type) == "array" and ($v | length) > 0 then
+      "(.\($p)[0] | head_comment) as $h\($i) | (.\($p)[-1] | foot_comment) as $f\($i) | \(.) | .\($p)[0] head_comment = $h\($i) | .\($p)[-1] foot_comment = $f\($i)"
+    else . end) | join(" | ")')
+printf '%s' "$live" | yq "$expr"

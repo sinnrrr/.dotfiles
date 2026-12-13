@@ -1,0 +1,21 @@
+{{- /* Generated into ~/.config/chezmoi/chezmoi.toml by `chezmoi init`. */ -}}
+{{- $localRepo := promptStringOnce . "local.repo" "Private repo URL (empty for none)" "https://github.com/sinnrrr/happy-dotfiles.git" -}}
+{{- /* Not prompted. A sandbox can preset local.dir in its config before init. */ -}}
+{{- $localDir := dig "local" "dir" (joinPath .chezmoi.workingTree "local") . -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+destDir = {{ .chezmoi.destDir | quote }}
+
+[data.local]
+repo = {{ $localRepo | quote }}
+dir = {{ $localDir | quote }}
+
+[diff]
+exclude = ["scripts"]
+
+[status]
+exclude = ["scripts"]
+
+# Clone the private repo before the public templates read its fragments.
+[hooks.read-source-state.pre]
+command = "sh"
+args = ["-c", {{ printf "test -z %s || test -d %s || GIT_TERMINAL_PROMPT=0 git clone --quiet %s %s || true" ($localRepo | quote) ($localDir | quote) ($localRepo | quote) ($localDir | quote) | quote }}]

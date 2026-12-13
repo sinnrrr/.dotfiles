@@ -1,0 +1,85 @@
+delegation:
+  backend: model_map
+  backends:
+    model_map:
+      options:
+        - name: fast
+          description: 'Cheap and quick: reading files, summaries, simple lookups.'
+          provider: anthropic
+          model: claude-haiku-5-5
+        - name: standard
+          description: Normal research, edits and drafting.
+          provider: anthropic
+          model: claude-sonnet-5-5
+        - name: deep
+          description: Hard debugging, reviews, design and anything needing careful reasoning.
+          provider: anthropic
+          model: claude-opus-5-5
+          reasoning_effort: high
+      default: standard
+  max_spawn_depth: 2
+mcp_servers:
+  context7:
+    url: https://mcp.context7.com/mcp
+plugins:
+  disabled:
+    - hermes-mobile-app-connector
+    - qqbot
+    - weixin
+skills:
+  disabled:
+    - agent-browser
+    - archon-cli
+    - arxiv
+    - ascii-video
+    - baoyu-infographic
+    - codex
+    - competitor-news-monitor
+    - delegate-fix
+    - findmy
+    - github-pr
+    - humanizer
+    - manim-video
+    - p5js
+    - popular-web-designs
+    - pr-review
+    - product-price-monitor
+    - songwriting-and-ai-music
+    - spark-persona-exec-assistant
+    - spark-persona-founder
+    - spark-persona-freelancer
+    - spark-persona-meeting-manager
+    - spark-persona-project-manager
+    - spark-persona-sales-rep
+    - spark-persona-support-agent
+    - spark-persona-team-lead
+    - spark-recipe-calendar-audit
+    - spark-recipe-delegate-and-track
+    - spark-recipe-draft-batch
+    - spark-recipe-end-of-day
+    - spark-recipe-inbox-by-category
+    - spark-recipe-inbox-zero
+    - spark-recipe-invitation-manager
+    - spark-recipe-label-organize
+    - spark-recipe-meeting-followup
+    - spark-recipe-meeting-prep
+    - spark-recipe-morning-standup
+    - spark-recipe-multi-account-review
+    - spark-recipe-new-sender-review
+    - spark-recipe-newsletter-cleanup
+    - spark-recipe-notification-hygiene
+    - spark-recipe-priority-tuning
+    - spark-recipe-schedule-meeting
+    - spark-recipe-shared-inbox-status
+    - spark-recipe-shared-inbox-triage
+    - spark-recipe-stakeholder-brief
+    - spark-recipe-team-workload
+    - spark-recipe-topic-timeline
+    - spark-recipe-unsubscribe-audit
+    - spark-recipe-vacation-catchup
+    - spark-recipe-weekly-digest
+    - teams-meeting-pipeline
+    - xurl
+    - youtube-content
+webapp:
+  enabled: true

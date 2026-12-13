@@ -1,0 +1,27 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  karabiner.json is rewritten by the Karabiner-Elements GUI.
+  Owned: complex_modifications.rules of the profile below (general + private rules).
+  Devices, simple modifications and everything else pass through.
+  A missing file is seeded with the full general fragment.
+*/ -}}
+{{- $profile := "Default profile" -}}
+{{- $gen := include ".chezmoitemplates/karabiner/karabiner.json" | fromJson -}}
+{{- $rules := list -}}
+{{- range $gen.profiles }}{{ if eq .name $profile }}{{ $rules = .complex_modifications.rules }}{{ end }}{{ end -}}
+{{- $localFile := joinPath .local.dir "fragments/karabiner-rules.json" -}}
+{{- if stat $localFile }}{{ $rules = concat $rules (include $localFile | fromJson) }}{{ end -}}
+{{- $live := $gen -}}
+{{- if trim .chezmoi.stdin }}{{ $live = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $before := toJson $live -}}
+{{- range $live.profiles -}}
+{{-   if eq .name $profile -}}
+{{-     if not (hasKey . "complex_modifications") }}{{ $_ := set . "complex_modifications" dict }}{{ end -}}
+{{-     $_ := set .complex_modifications "rules" $rules -}}
+{{-   end -}}
+{{- end -}}
+{{- if and (trim .chezmoi.stdin) (eq (toJson $live) $before) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson $live }}
+{{ end -}}

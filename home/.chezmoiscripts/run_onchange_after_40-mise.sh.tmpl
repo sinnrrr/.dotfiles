@@ -1,0 +1,10 @@
+{{- /* Runs only when applying to the real home (never in a sandbox). */ -}}
+{{ if eq .chezmoi.destDir .chezmoi.homeDir -}}
+#!/bin/bash
+set -euo pipefail
+echo "==> mise: installing tools"
+# mise config hash: {{ include "dot_config/mise/config.toml" | sha256sum }}
+
+command -v mise >/dev/null 2>&1 || exit 0
+mise install --yes
+{{ end -}}

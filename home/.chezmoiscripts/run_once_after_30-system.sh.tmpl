@@ -1,0 +1,25 @@
+{{- /* Runs only when applying to the real home (never in a sandbox). */ -}}
+{{ if eq .chezmoi.destDir .chezmoi.homeDir -}}
+#!/bin/bash
+set -euo pipefail
+echo "==> System: fish as login shell, default apps, ~/Work folders"
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+if command -v fish >/dev/null 2>&1; then
+  FISH_PATH=$(command -v fish)
+  grep -qx "$FISH_PATH" /etc/shells || echo "$FISH_PATH" | sudo tee -a /etc/shells
+  [ "$(dscl . -read "/Users/$USER" UserShell | awk '{print $2}')" = "$FISH_PATH" ] || sudo chsh -s "$FISH_PATH" "$USER"
+fi
+
+if command -v duti >/dev/null 2>&1; then
+  duti -s org.mozilla.firefox http
+  duti -s org.mozilla.firefox pdf all
+  duti -s org.mozilla.firefox public.svg-image all
+  duti -s org.mozilla.firefox com.compuserve.gif all
+  duti -s md.obsidian net.daringfireball.markdown all
+fi
+
+mkdir -p ~/Work/{repos,research,notes,wk,archive}
+ls -led ~/Work | grep -q "deny add_file,add_subdirectory" || chmod +a "everyone deny add_file,add_subdirectory" ~/Work
+{{ end -}}

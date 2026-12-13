@@ -1,3 +1,0 @@
-[submodule "general/ai/.claude/skills/humanizer"]
-	path = general/ai/.claude/skills/humanizer
-	url = https://github.com/blader/humanizer.git

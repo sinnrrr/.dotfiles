@@ -1,0 +1,34 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ~/.claude/settings.json is rewritten by Claude Code.
+  Owned keys (general fragment + optional private fragment) are enforced.
+  Seed keys are written only when missing, so /model, /config etc. stick.
+  All other keys pass through untouched.
+*/ -}}
+{{- $want := include ".chezmoitemplates/claude/settings.json" | fromJson -}}
+{{- $localFile := joinPath .local.dir "fragments/claude-settings.json" -}}
+{{- if stat $localFile -}}
+{{-   $local := include $localFile | fromJson -}}
+{{-   $lists := dict
+        "deny" (concat (dig "permissions" "deny" list $want) (dig "permissions" "deny" list $local) | uniq)
+        "allow" (concat (dig "permissions" "allow" list $want) (dig "permissions" "allow" list $local) | uniq)
+        "ask" (concat (dig "permissions" "ask" list $want) (dig "permissions" "ask" list $local) | uniq)
+        "soft_deny" (concat (dig "autoMode" "soft_deny" list $want) (dig "autoMode" "soft_deny" list $local) | uniq) -}}
+{{-   $want = mergeOverwrite $want $local -}}
+{{-   range $k := list "deny" "allow" "ask" -}}
+{{-     if get $lists $k }}{{ $want = setValueAtPath (printf "permissions.%s" $k) (get $lists $k) $want }}{{ end -}}
+{{-   end -}}
+{{-   if $lists.soft_deny }}{{ $want = setValueAtPath "autoMode.soft_deny" $lists.soft_deny $want }}{{ end -}}
+{{- end -}}
+{{- $seed := list "model" "effortLevel" "theme" "editorMode" "outputStyle" "voice" "skipAutoPermissionPrompt" "skipWorkflowUsageWarning" -}}
+{{- $live := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $live = fromJson .chezmoi.stdin }}{{ end -}}
+{{- $before := toJson $live -}}
+{{- range $k, $v := $want -}}
+{{-   if not (and (has $k $seed) (hasKey $live $k)) }}{{ $_ := set $live $k $v }}{{ end -}}
+{{- end -}}
+{{- if and (trim .chezmoi.stdin) (eq (toJson $live) $before) -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ toPrettyJson $live }}
+{{ end -}}

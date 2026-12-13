@@ -1,0 +1,6 @@
+function cz --wraps chezmoi --description 'chezmoi for the public repo, then the private one'
+    chezmoi $argv; or return
+    if test -f {{ joinPath .local.dir ".chezmoiroot" | quote }}
+        czl $argv
+    end
+end

@@ -1,0 +1,19 @@
+# Target paths (not source names). See https://www.chezmoi.io/reference/special-files/chezmoiignore/
+
+# Written by apps, never tracked
+.config/fish/fish_variables
+.config/homebrew/trust.json.lock
+.config/karabiner/automatic_backups
+.config/karabiner/assets
+.config/yazi/flavors
+.config/yazi/plugins
+.hermes/.env
+.hermes/auth.json
+.hermes/state.db
+.hermes/sessions
+.hermes/memories
+.hermes/logs
+.hermes/cache
+.hermes/cron
+.hermes/plugins
+.claude.json

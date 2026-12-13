@@ -1,0 +1,13 @@
+name: sinnrrr
+description: Exported by `hermes plugins pack export`.
+version: 1.0.0
+plugins:
+  - repo: NousResearch/hermes-official-plugins
+    ref: a2cd37a61a887b9f82125be046bb7e096e349610
+    subdir: advanced-delegation
+  - repo: NousResearch/hermes-official-plugins
+    ref: f814c83d070944b376f16b20379867d64cef3d4b
+    subdir: agent-importers
+  - repo: NousResearch/hermes-official-plugins
+    ref: b39209a8450d8c67adcc25a6f988574574681da1
+    subdir: google

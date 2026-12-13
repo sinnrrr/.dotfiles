@@ -1,7 +1,12 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "permissions": {
     "allow": [
@@ -77,7 +82,6 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "anthropic-skills:docx": "off",
     "anthropic-skills:pdf": "off",
@@ -86,7 +90,51 @@
     "google-workspace": "off",
     "import-memory": "off",
     "morning": "off",
-    "skill-creator": "off"
+    "skill-creator": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:skill-creator": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off",
+    "anthropic-skills:google-workspace": "off",
+    "anthropic-skills:computer-use": "off",
+    "persona-exec-assistant": "off",
+    "persona-founder": "off",
+    "persona-freelancer": "off",
+    "persona-meeting-manager": "off",
+    "persona-project-manager": "off",
+    "persona-sales-rep": "off",
+    "persona-support-agent": "off",
+    "persona-team-lead": "off",
+    "recipe-calendar-audit": "off",
+    "recipe-delegate-and-track": "off",
+    "recipe-draft-batch": "off",
+    "recipe-end-of-day": "off",
+    "recipe-inbox-by-category": "off",
+    "recipe-inbox-zero": "off",
+    "recipe-invitation-manager": "off",
+    "recipe-label-organize": "off",
+    "recipe-meeting-followup": "off",
+    "recipe-meeting-prep": "off",
+    "recipe-morning-standup": "off",
+    "recipe-multi-account-review": "off",
+    "recipe-new-sender-review": "off",
+    "recipe-newsletter-cleanup": "off",
+    "recipe-notification-hygiene": "off",
+    "recipe-priority-tuning": "off",
+    "recipe-schedule-meeting": "off",
+    "recipe-shared-inbox-status": "off",
+    "recipe-shared-inbox-triage": "off",
+    "recipe-stakeholder-brief": "off",
+    "recipe-team-workload": "off",
+    "recipe-topic-timeline": "off",
+    "recipe-unsubscribe-audit": "off",
+    "recipe-vacation-catchup": "off",
+    "recipe-weekly-digest": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:docs": "off",
+    "github-pr": "off",
+    "pr-review": "off"
   },
   "statusLine": {
     "type": "command",
@@ -99,12 +147,11 @@
     "context7@claude-plugins-official": true,
     "diagram-design@diagram-design": true,
     "guards@dotfiles": true,
-    "hyperframes@hyperframes": true,
     "lazygit@claude-lazygit": true,
     "lsp@dotfiles": true,
     "lua-lsp@claude-plugins-official": true,
-    "playwright@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "notion@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "ast-grep-marketplace": {
@@ -130,25 +177,20 @@
         "source": "directory",
         "path": "~/.dotfiles/general/ai/.agents/claude-plugins"
       }
-    },
-    "hyperframes": {
-      "source": {
-        "source": "github",
-        "repo": "heygen-com/hyperframes"
-      }
     }
   },
   "outputStyle": "Concise",
   "effortLevel": "high",
   "modelSettings": {
-    "claude-fable-5-1": {
-      "effortLevel": "xhigh"
-    },
     "claude-opus-5-5": {
+      "effortLevel": "high",
+      "autoCompactWindow": 600000
+    },
+    "claude-fable-5-2": {
       "effortLevel": "high"
     },
     "claude-sonnet-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "advisorModel": "opus",
@@ -167,5 +209,47 @@
     ]
   },
   "voiceEnabled": true,
-  "fastMode": true
+  "hooks": {
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/claude-tab-busy\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/claude-tab-busy\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/claude-tab-busy\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/claude-tab-busy\""
+          }
+        ]
+      }
+    ]
+  },
+  "skipAutoPermissionPrompt": true
 }

@@ -86,6 +86,8 @@ config.keys = {
 		mods = "CTRL",
 		action = wezterm.action.PasteFrom("Clipboard"),
 	},
+	-- Raw Ctrl+V: Hermes and Claude Code read an image from the clipboard on it
+	{ key = "v", mods = "SUPER|SHIFT", action = act.SendKey({ key = "v", mods = "CTRL" }) },
 	{ key = "Enter", mods = "ALT", action = act.DisableDefaultAssignment },
 	{ key = "f", mods = "CTRL|SHIFT", action = file_links.hint_mode },
 	{

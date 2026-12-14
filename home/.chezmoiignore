@@ -15,5 +15,5 @@
 .hermes/logs
 .hermes/cache
 .hermes/cron
-.hermes/plugins
+.hermes/plugins/*
 .claude.json

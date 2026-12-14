@@ -4,6 +4,7 @@
 {{- $localDir := dig "local" "dir" (joinPath .chezmoi.workingTree "local") . -}}
 sourceDir = {{ .chezmoi.workingTree | quote }}
 destDir = {{ .chezmoi.destDir | quote }}
+mode = "symlink"
 
 [data.local]
 repo = {{ $localRepo | quote }}

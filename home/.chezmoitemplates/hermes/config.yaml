@@ -18,10 +18,20 @@ delegation:
           reasoning_effort: high
       default: standard
   max_spawn_depth: 2
+display:
+  status_bar:
+    fields: [model, context_detail, context_pct, compressions, bg_tasks, bg_processes, bg_subagents, goal, focus, yolo, stash, battery, title]
+  tui_native: false
+  tui_statusbar: bottom
+  tui_status_indicator: unicode
 mcp_servers:
   context7:
     url: https://mcp.context7.com/mcp
 plugins:
+  enabled:
+    - advanced-delegation
+    - agent-importers
+    - google
   disabled:
     - hermes-mobile-app-connector
     - qqbot
@@ -81,5 +91,13 @@ skills:
     - teams-meeting-pipeline
     - xurl
     - youtube-content
+stt:
+  local:
+    model: small
+voice:
+  barge_in: false
+  max_recording_seconds: 0
+  silence_duration: 600
+  submit_mode: draft
 webapp:
   enabled: true

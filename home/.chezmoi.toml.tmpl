@@ -10,6 +10,9 @@ mode = "symlink"
 repo = {{ $localRepo | quote }}
 dir = {{ $localDir | quote }}
 
+[scriptEnv]
+PATH = {{ printf "/opt/homebrew/bin:%s/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin" .chezmoi.homeDir | quote }}
+
 [diff]
 exclude = ["scripts"]
 

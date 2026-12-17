@@ -1,5 +1,3 @@
-{{- /* Runs only when applying to the real home (never in a sandbox). */ -}}
-{{ if eq .chezmoi.destDir .chezmoi.homeDir -}}
 #!/bin/bash
 set -euo pipefail
 echo "==> macOS defaults: Siri off, display sleep, Finder, Dock and keyboard settings"
@@ -58,4 +56,3 @@ defaults write NSGlobalDomain NSDocumentSaveNewDocumentsToCloud -bool false # sa
 defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots" # screenshot folder
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 killall Dock Finder 2>/dev/null || true
-{{ end -}}

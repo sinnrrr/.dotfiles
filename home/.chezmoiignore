@@ -17,3 +17,7 @@
 .hermes/cron
 .hermes/plugins/*
 .claude.json
+
+{{ if ne .chezmoi.destDir .chezmoi.homeDir }}
+.chezmoiscripts/**
+{{ end }}

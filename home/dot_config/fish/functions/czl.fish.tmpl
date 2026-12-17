@@ -1,5 +1,4 @@
 function czl --wraps chezmoi --description 'chezmoi for the private repo (instance 2)'
-    chezmoi --source {{ .local.dir | quote }} --destination {{ .chezmoi.destDir | quote }} \
-        --config {{ joinPath (dir .chezmoi.configFile) "chezmoi-local.toml" | quote }} \
+    chezmoi --source {{ .local.dir | quote }} \
         --persistent-state {{ joinPath (dir .chezmoi.configFile) "chezmoi-local-state.boltdb" | quote }} $argv
 end

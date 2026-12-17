@@ -19,6 +19,7 @@ brew agent-browser
 brew agg
 brew asciinema
 brew ast-grep
+brew atuin
 brew bash
 brew bash-language-server
 brew bat

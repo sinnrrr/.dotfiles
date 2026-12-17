@@ -66,14 +66,9 @@ run = "shell --block -- claude"
 desc = "Claude"
 
 [[mgr.prepend_keymap]]
-on = ["c", "r"]
-run = "shell --block -- claude --resume"
-desc = "Resume claude conversation"
-
-[[mgr.prepend_keymap]]
 on = ["c", "h"]
-run = "shell --block -- claude-history"
-desc = "Claude history"
+run = "shell --block -- atuin resume --inline-height 0"
+desc = "Search and resume agent conversations"
 
 [[mgr.prepend_keymap]]
 on = "l"

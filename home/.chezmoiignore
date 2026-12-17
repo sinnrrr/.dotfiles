@@ -1,6 +1,8 @@
 # Target paths (not source names). See https://www.chezmoi.io/reference/special-files/chezmoiignore/
 
 # Written by apps, never tracked
+.atuin/data
+.atuin/logs
 .config/fish/fish_variables
 .config/homebrew/trust.json.lock
 .config/karabiner/automatic_backups

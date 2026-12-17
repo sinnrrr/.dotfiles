@@ -7,9 +7,6 @@ brew archon
 tap nikitabobko/tap
 cask aerospace
 
-tap raine/claude-history
-brew claude-history
-
 tap rcmdnk/file
 brew brew-file
 

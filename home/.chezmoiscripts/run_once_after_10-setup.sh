@@ -19,7 +19,3 @@ duti -s md.obsidian net.daringfireball.markdown all
 
 mkdir -p ~/Work/{repos,research,notes,wk,archive}
 [[ "$(ls -led ~/Work)" == *"deny add_file,add_subdirectory"* ]] || chmod +a "everyone deny add_file,add_subdirectory" ~/Work
-
-for app in Karabiner-Elements AeroSpace LinearMouse BetterDisplay WezTerm; do
-  pgrep -qfi "$app" || open -a "$app" || true
-done

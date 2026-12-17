@@ -1,0 +1,6 @@
+# Shared links, searched by the Static Marks Bookmarks extension in Vicinae.
+# Format: https://github.com/darekkay/static-marks#file-format
+# Machine-specific links live in local.yml (private layer).
+Google:
+  - Workspace:
+      - Calendar: https://calendar.google.com

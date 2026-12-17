@@ -43,6 +43,8 @@ defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool fa
 defaults write NSGlobalDomain NSWindowShouldDragOnGesture -bool true # Ctrl+Cmd drag window from anywhere
 defaults write NSGlobalDomain com.apple.sound.uiaudio.enabled -int 0 # no UI sounds
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true # show file extensions
+defaults write com.apple.finder CreateDesktop -bool true # keep drag selection on desktop
+defaults write com.apple.WindowManager StandardHideDesktopIcons -bool true # hide desktop icons
 defaults write com.apple.finder AppleShowAllFiles -bool true # show hidden files
 defaults write com.apple.finder ShowPathbar -bool true # folder path at bottom
 defaults write com.apple.finder ShowStatusBar -bool true # item count and free space

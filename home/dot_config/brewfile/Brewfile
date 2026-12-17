@@ -53,7 +53,6 @@ brew prettier
 brew ruff
 brew rustup
 brew shellcheck
-brew stow
 brew stylua
 brew taplo
 brew topgrade
@@ -80,6 +79,7 @@ cask lulu
 cask orbstack
 cask soundanchor
 cask spotify
+cask vicinae
 cask wezterm@nightly
 
 # Main file

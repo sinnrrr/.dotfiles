@@ -25,6 +25,9 @@ display:
   tui_statusbar: bottom
   tui_status_indicator: unicode
 mcp_servers:
+  atuin:
+    command: /opt/homebrew/bin/atuin
+    args: [mcp]
   context7:
     url: https://mcp.context7.com/mcp
 plugins:

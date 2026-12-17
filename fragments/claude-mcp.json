@@ -1,0 +1,10 @@
+{
+  "atuin": {
+    "type": "stdio",
+    "command": "/opt/homebrew/bin/atuin",
+    "args": [
+      "mcp"
+    ],
+    "env": {}
+  }
+}

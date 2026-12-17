@@ -18,7 +18,6 @@
 .hermes/cache
 .hermes/cron
 .hermes/plugins/*
-.claude.json
 **/.DS_Store
 
 {{ if ne .chezmoi.destDir .chezmoi.homeDir }}

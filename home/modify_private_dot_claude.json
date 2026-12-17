@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  ~/.claude.json is rewritten by Claude Code.
+  Only mcpServers is owned (general fragment + optional private fragment).
+  When it already matches, the file passes through byte for byte.
+*/ -}}
+{{- $servers := include (joinPath .chezmoi.workingTree "fragments/claude-mcp.json") | fromJson -}}
+{{- $localFile := joinPath .local.dir "fragments/claude-mcp.json" -}}
+{{- if stat $localFile }}{{ $servers = mergeOverwrite $servers (include $localFile | fromJson) }}{{ end -}}
+{{- $live := dict -}}
+{{- if trim .chezmoi.stdin }}{{ $live = fromJson .chezmoi.stdin }}{{ end -}}
+{{- if deepEqual (get $live "mcpServers") $servers -}}
+{{ .chezmoi.stdin }}
+{{- else -}}
+{{ $live | setValueAtPath "mcpServers" $servers | toPrettyJson }}
+{{ end -}}

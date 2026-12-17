@@ -20,9 +20,9 @@ defaults write com.apple.assistant.backedup 'Use device speaker for TTS' -int 3 
 defaults write com.apple.Siri 'StatusMenuVisible' -bool false                       # no Siri in menu bar
 defaults write com.apple.Siri 'UserHasDeclinedEnable' -bool true                    # don't ask to enable Siri
 
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>' # no Cmd+Space Spotlight
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1572864</integer></array><key>type</key><string>standard</string></dict></dict>' # no Finder search shortcut
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 160 '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>100</integer><integer>2</integer><integer>1835008</integer></array><key>type</key><string>standard</string></dict></dict>' # Show Apps on Ctrl+Cmd+Option+D
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>'  # no Cmd+Space Spotlight
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1572864</integer></array><key>type</key><string>standard</string></dict></dict>'  # no Finder search shortcut
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 160 '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>100</integer><integer>2</integer><integer>1835008</integer></array><key>type</key><string>standard</string></dict></dict>' # no Show Apps on Hyper+D, Vicinae uses it
 
 defaults write -g NSUserKeyEquivalents -dict-add "Lock Screen" "$(printf '~\033')" # lock screen on physical Cmd+Escape (Karabiner swaps Cmd/Option)
 defaults write NSGlobalDomain KeyRepeat -int 2                                     # fast key repeat

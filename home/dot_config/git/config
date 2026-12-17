@@ -1,15 +1,3 @@
-[include]
-	path = ~/.config/git/.gitconfig.personal
-
-[include]
-	path = ~/.config/git/.gitconfig.default
-
-[includeIf "gitdir:~/.dotfiles/"]
-	path = ~/.config/git/.gitconfig.personal
-
-[includeIf "gitdir:~/.dotfiles/local/"]
-	path = ~/.config/git/.gitconfig.work
-
 [core]
 	pager = delta
 [push]
@@ -48,3 +36,15 @@
 	command = test \"${HK:-1}\" = \"0\" || /opt/homebrew/bin/hk run pre-push --from-hook
 [filter "jsonsort"]
 	clean = jq -S .
+
+[include]
+	path = ~/.config/git/.gitconfig.personal
+
+[include]
+	path = ~/.config/git/.gitconfig.default
+
+[includeIf "gitdir:~/.dotfiles/"]
+	path = ~/.config/git/.gitconfig.personal
+
+[includeIf "gitdir:~/.dotfiles/local/"]
+	path = ~/.config/git/.gitconfig.work

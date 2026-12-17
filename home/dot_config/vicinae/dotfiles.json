@@ -1,0 +1,391 @@
+{
+  "$schema": "https://vicinae.com/schemas/config.json",
+  "close_on_focus_loss": true,
+  "escape_key_behavior": "close_window",
+  "fallbacks": [
+    "browser-extension:browse-bookmarks"
+  ],
+  "keybinding": "vim",
+  "launcher_window": {
+    "compact_mode": {
+      "enabled": true
+    }
+  },
+  "pop_to_root_on_close": true,
+  "providers": {
+    "ai": {
+      "entrypoints": {
+        "chat": {
+          "enabled": false
+        },
+        "conversations": {
+          "enabled": false
+        },
+        "create-command": {
+          "enabled": false
+        },
+        "last-chat": {
+          "enabled": false
+        },
+        "manage-commands": {
+          "enabled": false
+        },
+        "quick": {
+          "enabled": false
+        }
+      }
+    },
+    "apple-shortcuts": {
+      "enabled": false
+    },
+    "applications": {
+      "entrypoints": {
+        "com.apple.Automator": {
+          "enabled": false
+        },
+        "com.apple.BluetoothFileExchange": {
+          "enabled": false
+        },
+        "com.apple.Chess": {
+          "enabled": false
+        },
+        "com.apple.ColorSyncUtility": {
+          "enabled": false
+        },
+        "com.apple.Console": {
+          "enabled": false
+        },
+        "com.apple.DVDPlayer": {
+          "enabled": false
+        },
+        "com.apple.DeskCam": {
+          "enabled": false
+        },
+        "com.apple.DirectoryUtility": {
+          "enabled": false
+        },
+        "com.apple.ExpansionSlotUtility": {
+          "enabled": false
+        },
+        "com.apple.FolderActionsSetup": {
+          "enabled": false
+        },
+        "com.apple.FontBook": {
+          "enabled": false
+        },
+        "com.apple.GenerativePlaygroundApp": {
+          "enabled": false
+        },
+        "com.apple.Home": {
+          "enabled": false
+        },
+        "com.apple.IPAInstaller": {
+          "enabled": false
+        },
+        "com.apple.Image_Capture": {
+          "enabled": false
+        },
+        "com.apple.Magnifier": {
+          "enabled": false
+        },
+        "com.apple.MigrateAssistant": {
+          "enabled": false
+        },
+        "com.apple.Music": {
+          "enabled": false
+        },
+        "com.apple.PhotoBooth": {
+          "enabled": false
+        },
+        "com.apple.Safari": {
+          "enabled": false
+        },
+        "com.apple.ScriptEditor2": {
+          "enabled": false
+        },
+        "com.apple.Stickies": {
+          "enabled": false
+        },
+        "com.apple.TV": {
+          "enabled": false
+        },
+        "com.apple.Terminal": {
+          "enabled": false
+        },
+        "com.apple.Ticket-Viewer": {
+          "enabled": false
+        },
+        "com.apple.VoiceOverUtility": {
+          "enabled": false
+        },
+        "com.apple.airport.airportutility": {
+          "enabled": false
+        },
+        "com.apple.appleseed.FeedbackAssistant": {
+          "enabled": false
+        },
+        "com.apple.apps.launcher": {
+          "enabled": false
+        },
+        "com.apple.archiveutility": {
+          "enabled": false
+        },
+        "com.apple.audio.AudioMIDISetup": {
+          "enabled": false
+        },
+        "com.apple.calculator": {
+          "enabled": false
+        },
+        "com.apple.campo": {
+          "enabled": false
+        },
+        "com.apple.exposelauncher": {
+          "enabled": false
+        },
+        "com.apple.freeform": {
+          "enabled": false
+        },
+        "com.apple.games": {
+          "enabled": false
+        },
+        "com.apple.grapher": {
+          "enabled": false
+        },
+        "com.apple.helpviewer": {
+          "enabled": false
+        },
+        "com.apple.iBooksX": {
+          "enabled": false
+        },
+        "com.apple.iCal": {
+          "enabled": false
+        },
+        "com.apple.journal": {
+          "enabled": false
+        },
+        "com.apple.news": {
+          "enabled": false
+        },
+        "com.apple.podcasts": {
+          "enabled": false
+        },
+        "com.apple.printcenter": {
+          "enabled": false
+        },
+        "com.apple.screenshot.launcher": {
+          "enabled": false
+        },
+        "com.apple.siri.launcher": {
+          "enabled": false
+        },
+        "com.apple.stocks": {
+          "enabled": false
+        },
+        "com.apple.wifi.diagnostics": {
+          "enabled": false
+        },
+        "com.vicinaehq.Vicinae": {
+          "enabled": false
+        },
+        "org.pqrs.Karabiner-EventViewer": {
+          "enabled": false
+        },
+        "org.pqrs.Karabiner-VirtualHIDDevice-Manager": {
+          "enabled": false
+        }
+      }
+    },
+    "browser-extension": {
+      "entrypoints": {
+        "browse-bookmarks": {
+          "enabled": false
+        },
+        "browse-history": {
+          "enabled": false
+        },
+        "browse-tabs": {
+          "enabled": false
+        },
+        "clear-history": {
+          "enabled": false
+        },
+        "shortcut-active-tab": {
+          "enabled": false
+        }
+      }
+    },
+    "calculator": {
+      "enabled": false
+    },
+    "clipboard": {
+      "entrypoints": {
+        "clear": {
+          "enabled": false
+        },
+        "clear-history": {
+          "enabled": false
+        }
+      }
+    },
+    "core": {
+      "entrypoints": {
+        "list-extensions": {
+          "enabled": false
+        },
+        "manage-fallback": {
+          "enabled": false
+        },
+        "open-config-file": {
+          "enabled": false
+        },
+        "open-default-config": {
+          "enabled": false
+        },
+        "refresh-apps": {
+          "enabled": false
+        },
+        "reload-scripts": {
+          "enabled": false
+        },
+        "report-bug": {
+          "enabled": false
+        },
+        "search-menu-bar": {
+          "enabled": false
+        },
+        "show-logs": {
+          "enabled": false
+        },
+        "sponsor": {
+          "enabled": false
+        },
+        "store": {
+          "enabled": false
+        }
+      }
+    },
+    "developer": {
+      "enabled": false
+    },
+    "dictation": {
+      "entrypoints": {
+        "add-vocab": {
+          "enabled": false
+        },
+        "create-style": {
+          "enabled": false
+        },
+        "dictate": {
+          "enabled": false
+        },
+        "history": {
+          "enabled": false
+        },
+        "styles": {
+          "enabled": false
+        }
+      },
+      "preferences": {
+        "dictationAction": "paste",
+        "language": "auto",
+        "model": "local:whisper-large-v3-turbo-q5_0",
+        "pauseMedia": true,
+        "sound": true
+      }
+    },
+    "files": {
+      "enabled": false
+    },
+    "font": {
+      "enabled": false
+    },
+    "macos-settings": {
+      "entrypoints": {
+        "com.apple.CD-DVD-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.ClassKit-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Classroom-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Coverage-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Family-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Game-Center-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Game-Controller-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Screen-Time-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Siri-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Spotlight-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.Startup-Disk-Settings.extension": {
+          "enabled": false
+        },
+        "com.apple.WalletSettingsExtension": {
+          "enabled": false
+        }
+      }
+    },
+    "manage-shortcuts": {
+      "enabled": false
+    },
+    "media": {
+      "enabled": false
+    },
+    "notes": {
+      "enabled": false
+    },
+    "power": {
+      "enabled": false
+    },
+    "raycast-compat": {
+      "enabled": false
+    },
+    "screenshots": {
+      "enabled": false
+    },
+    "snippets": {
+      "enabled": false
+    },
+    "system": {
+      "entrypoints": {
+        "run": {
+          "enabled": false
+        }
+      }
+    },
+    "theme": {
+      "enabled": false
+    },
+    "wm": {
+      "enabled": false
+    }
+  },
+  "telemetry": {
+    "system_info": false
+  },
+  "theme": {
+    "dark": {
+      "name": "catppuccin-frappe"
+    },
+    "light": {
+      "name": "catppuccin-frappe"
+    }
+  },
+  "tray": {
+    "enabled": false
+  }
+}

@@ -1,5 +1,5 @@
 fragments/claude-settings.json filter=jsonsort
-fragments/karabiner.json filter=jsonsort
+home/dot_config/private_karabiner/private_karabiner.json filter=jsonsort
 home/dot_claude/keybindings.json filter=jsonsort
 home/dot_config/ccstatusline/settings.json filter=jsonsort
 home/dot_config/linearmouse/linearmouse.json filter=jsonsort

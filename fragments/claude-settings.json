@@ -113,7 +113,7 @@
     },
     "claude-opus-5-5": {
       "autoCompactWindow": 600000,
-      "effortLevel": "high"
+      "effortLevel": "medium"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"

@@ -14,10 +14,17 @@ dir = {{ $localDir | quote }}
 BASH_ENV = {{ joinPath .chezmoi.sourceDir "dot_config/shell/env.sh" | quote }}
 
 [diff]
+pager = "delta"
+reverse = true
 exclude = ["scripts"]
 
 [status]
 exclude = ["scripts"]
+
+[[textconv]]
+pattern = "**/*.json"
+command = "jq"
+args = ["-S", "."]
 
 # Clone the private repo before the public templates read its fragments.
 [hooks.read-source-state.pre]

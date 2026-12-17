@@ -1,1 +1,0 @@
-../.agents/Work-AGENTS.md

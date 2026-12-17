@@ -9,7 +9,7 @@ steps {
   ["tombi_format"] = Builtins.tombi_format
   ["typos"] = Builtins.typos
   ["chezmoi"] {
-    glob = "home/**"
+    glob = List("home/**", "fragments/**")
     check = "chezmoi --source \"$PWD\" --no-pager diff --exclude none > /dev/null"
   }
   ["fish"] {

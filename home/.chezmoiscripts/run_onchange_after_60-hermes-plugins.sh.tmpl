@@ -2,8 +2,8 @@
 #!/bin/bash
 set -euo pipefail
 # Lock file made with: hermes plugins pack export --enabled-only --name sinnrrr
-# plugin pack hash: {{ include ".chezmoitemplates/hermes/plugins.yaml" | sha256sum }}
-pack={{ joinPath .chezmoi.sourceDir ".chezmoitemplates/hermes/plugins.yaml" | quote }}
+# plugin pack hash: {{ include (joinPath .chezmoi.workingTree "fragments/hermes-plugins.yaml") | sha256sum }}
+pack={{ joinPath .chezmoi.workingTree "fragments/hermes-plugins.yaml" | quote }}
 for name in $(yq '.plugins[].subdir' "$pack"); do
   [ -d "$HOME/.hermes/plugins/$name" ] || exec hermes plugins pack install --force "$pack"
 done

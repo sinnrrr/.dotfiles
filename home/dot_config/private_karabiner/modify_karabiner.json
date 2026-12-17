@@ -6,7 +6,7 @@
   A missing file is seeded with the full general fragment.
 */ -}}
 {{- $profile := "Default profile" -}}
-{{- $gen := include ".chezmoitemplates/karabiner/karabiner.json" | fromJson -}}
+{{- $gen := include (joinPath .chezmoi.workingTree "fragments/karabiner.json") | fromJson -}}
 {{- $rules := list -}}
 {{- range $gen.profiles }}{{ if eq .name $profile }}{{ $rules = .complex_modifications.rules }}{{ end }}{{ end -}}
 {{- $localFile := joinPath .local.dir "fragments/karabiner-rules.json" -}}

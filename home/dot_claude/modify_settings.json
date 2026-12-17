@@ -5,7 +5,7 @@
   Seed keys are written only when missing, so /model, /config etc. stick.
   All other keys pass through untouched.
 */ -}}
-{{- $want := include ".chezmoitemplates/claude/settings.json" | fromJson -}}
+{{- $want := include (joinPath .chezmoi.workingTree "fragments/claude-settings.json") | fromJson -}}
 {{- $localFile := joinPath .local.dir "fragments/claude-settings.json" -}}
 {{- if stat $localFile -}}
 {{-   $local := include $localFile | fromJson -}}

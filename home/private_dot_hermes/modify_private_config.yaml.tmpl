@@ -6,7 +6,7 @@
   Lists are leaves (replaced whole). skills.disabled and plugins.disabled are
   unioned across the general and private fragments.
 */}}
-{{- $own := include ".chezmoitemplates/hermes/config.yaml" | fromYaml -}}
+{{- $own := include (joinPath .chezmoi.workingTree "fragments/hermes-config.yaml") | fromYaml -}}
 {{- $localFile := joinPath .local.dir "fragments/hermes-config.yaml" -}}
 {{- if stat $localFile -}}
 {{-   $local := include $localFile | fromYaml -}}

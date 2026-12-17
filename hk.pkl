@@ -1,0 +1,32 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["shellcheck"] = (Builtins.shellcheck) { exclude = "**/*.tmpl" }
+  ["shfmt"] = (Builtins.shfmt) { exclude = "**/*.tmpl" }
+  ["stylua"] = Builtins.stylua
+  ["tombi"] = Builtins.tombi
+  ["tombi_format"] = Builtins.tombi_format
+  ["typos"] = Builtins.typos
+  ["chezmoi"] {
+    glob = "home/**"
+    check = "chezmoi --source \"$PWD\" --no-pager diff --exclude none > /dev/null"
+  }
+  ["fish"] {
+    glob = "**/*.fish"
+    check = "for file in {{files}}; do fish --no-execute \"$file\" || exit 1; done"
+  }
+  ["fish_indent"] {
+    glob = "**/*.fish"
+    check = "fish_indent --check {{files}}"
+    fix = "fish_indent --write {{files}}"
+  }
+}
+
+hooks {
+  ["pre-push"] {
+    steps {
+      ["gitleaks"] = (Builtins.gitleaks) { scan = "commits" }
+    }
+  }
+}

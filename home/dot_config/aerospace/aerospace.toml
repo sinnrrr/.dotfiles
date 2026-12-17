@@ -2,9 +2,8 @@ config-version = 2
 
 start-at-login = true
 
-
 # v2 no longer infers these from key bindings, so list them explicitly.
-persistent-workspaces = ['Code', 'Chat', 'Meet', 'Other', 'Music', 'Mail']
+persistent-workspaces = ["Code", "Chat", "Meet", "Other", "Music", "Mail"]
 
 # See: https://nikitabobko.github.io/AeroSpace/guide#layouts
 # The 'accordion-padding' specifies the size of accordion padding
@@ -12,7 +11,7 @@ persistent-workspaces = ['Code', 'Chat', 'Meet', 'Other', 'Music', 'Mail']
 accordion-padding = 120
 
 # Mouse follows focus when the focused monitor changes, e.g. on lid close.
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 automatically-unhide-macos-hidden-apps = true
@@ -22,126 +21,126 @@ experimental-native-tabs = true
 [exec.env-vars]
 # ${PATH} at login can be just ~/.local/bin, so list system+brew dirs explicitly
 # or exec'd commands can't find /usr/bin/open.
-PATH = '${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}'
+PATH = "${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:${PATH}"
 
 # See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [workspace-to-monitor-force-assignment]
-Code = 'DELL U2723QE'
-Chat = 'DELL U2723QE'
-Meet = 'DELL U2723QE'
-Other = 'DELL U2723QE'
-Music = 'Built-in Retina Display'
-Mail = 'DELL U2723QE'
+Code = "DELL U2723QE"
+Chat = "DELL U2723QE"
+Meet = "DELL U2723QE"
+Other = "DELL U2723QE"
+Music = "Built-in Retina Display"
+Mail = "DELL U2723QE"
 
 # 'main' binding mode declaration
 [mode.main.binding]
-cmd-h = []     # Disable "hide application"
-cmd-alt-h = [] # Disable "hide others"
-cmd-m = []     # Disable "minimize"
+cmd-h = []  # Disable "hide application"
+cmd-alt-h = []  # Disable "hide others"
+cmd-m = []  # Disable "minimize"
 
-ctrl-alt-cmd-q = 'close'
-ctrl-alt-cmd-f = 'fullscreen'
-ctrl-alt-cmd-r = 'reload-config'
-ctrl-alt-cmd-t = 'layout tiles accordion'
-ctrl-alt-cmd-b = 'exec-and-forget open -na Firefox'
+ctrl-alt-cmd-q = "close"
+ctrl-alt-cmd-f = "fullscreen"
+ctrl-alt-cmd-r = "reload-config"
+ctrl-alt-cmd-t = "layout tiles accordion"
+ctrl-alt-cmd-b = "exec-and-forget open -na Firefox"
 ctrl-alt-cmd-o = 'exec-and-forget open -n /System/Applications/System\ Settings.app'
-ctrl-alt-cmd-e = 'exec-and-forget open ~/Downloads'
-ctrl-alt-cmd-p = 'exec-and-forget screencapture -cix /dev/null'
-ctrl-alt-cmd-enter = ['exec-and-forget wezterm-new-tab', 'workspace Code']
+ctrl-alt-cmd-e = "exec-and-forget open ~/Downloads"
+ctrl-alt-cmd-p = "exec-and-forget screencapture -cix /dev/null"
+ctrl-alt-cmd-enter = ["exec-and-forget wezterm-new-tab", "workspace Code"]
 ctrl-alt-cmd-equal = 'exec-and-forget open -a "Mission Control"'
 ctrl-alt-cmd-minus = 'exec-and-forget open -a "Apps"'
-ctrl-alt-cmd-shift-p = 'exec-and-forget screencapture -Pix /dev/null'
-ctrl-alt-cmd-shift-r = 'exec-and-forget screencapture -iU /dev/null'
+ctrl-alt-cmd-shift-p = "exec-and-forget screencapture -Pix /dev/null"
+ctrl-alt-cmd-shift-r = "exec-and-forget screencapture -iU /dev/null"
 
-ctrl-alt-cmd-h = 'focus left'
-ctrl-alt-cmd-j = 'focus down'
-ctrl-alt-cmd-k = 'focus up'
-ctrl-alt-cmd-l = 'focus right'
+ctrl-alt-cmd-h = "focus left"
+ctrl-alt-cmd-j = "focus down"
+ctrl-alt-cmd-k = "focus up"
+ctrl-alt-cmd-l = "focus right"
 
-ctrl-alt-cmd-shift-h = 'move left'
-ctrl-alt-cmd-shift-j = 'move down'
-ctrl-alt-cmd-shift-k = 'move up'
-ctrl-alt-cmd-shift-l = 'move right'
+ctrl-alt-cmd-shift-h = "move left"
+ctrl-alt-cmd-shift-j = "move down"
+ctrl-alt-cmd-shift-k = "move up"
+ctrl-alt-cmd-shift-l = "move right"
 
-ctrl-alt-cmd-left = 'resize width -50'
-ctrl-alt-cmd-right = 'resize width +50'
-ctrl-alt-cmd-down = 'resize height -50'
-ctrl-alt-cmd-up = 'resize height +50'
+ctrl-alt-cmd-left = "resize width -50"
+ctrl-alt-cmd-right = "resize width +50"
+ctrl-alt-cmd-down = "resize height -50"
+ctrl-alt-cmd-up = "resize height +50"
 
-ctrl-alt-cmd-g = 'workspace prev'
-ctrl-alt-cmd-semicolon = 'workspace next'
-ctrl-alt-cmd-shift-g = 'move-node-to-workspace prev'
-ctrl-alt-cmd-shift-semicolon = 'move-node-to-workspace next'
+ctrl-alt-cmd-g = "workspace prev"
+ctrl-alt-cmd-semicolon = "workspace next"
+ctrl-alt-cmd-shift-g = "move-node-to-workspace prev"
+ctrl-alt-cmd-shift-semicolon = "move-node-to-workspace next"
 
-ctrl-alt-cmd-0 = 'workspace-back-and-forth'
-ctrl-alt-cmd-1 = 'workspace Code'
-ctrl-alt-cmd-shift-1 = 'move-node-to-workspace Code'
-ctrl-alt-cmd-2 = 'workspace Chat'
-ctrl-alt-cmd-shift-2 = 'move-node-to-workspace Chat'
-ctrl-alt-cmd-3 = 'workspace Meet'
-ctrl-alt-cmd-shift-3 = 'move-node-to-workspace Meet'
-ctrl-alt-cmd-4 = 'workspace Other'
-ctrl-alt-cmd-shift-4 = 'move-node-to-workspace Other'
-ctrl-alt-cmd-8 = ['exec-and-forget open -a "Spotify"', 'workspace Music']
-ctrl-alt-cmd-shift-8 = 'move-node-to-workspace Music'
-ctrl-alt-cmd-9 = ['exec-and-forget email', 'workspace Mail']
-ctrl-alt-cmd-shift-9 = 'move-node-to-workspace Mail'
-
-[[on-window-detected]]
-if.app-id = 'com.readdle.SparkDesktop'
-run = ['move-node-to-workspace Mail']
+ctrl-alt-cmd-0 = "workspace-back-and-forth"
+ctrl-alt-cmd-1 = "workspace Code"
+ctrl-alt-cmd-shift-1 = "move-node-to-workspace Code"
+ctrl-alt-cmd-2 = "workspace Chat"
+ctrl-alt-cmd-shift-2 = "move-node-to-workspace Chat"
+ctrl-alt-cmd-3 = "workspace Meet"
+ctrl-alt-cmd-shift-3 = "move-node-to-workspace Meet"
+ctrl-alt-cmd-4 = "workspace Other"
+ctrl-alt-cmd-shift-4 = "move-node-to-workspace Other"
+ctrl-alt-cmd-8 = ['exec-and-forget open -a "Spotify"', "workspace Music"]
+ctrl-alt-cmd-shift-8 = "move-node-to-workspace Music"
+ctrl-alt-cmd-9 = ["exec-and-forget email", "workspace Mail"]
+ctrl-alt-cmd-shift-9 = "move-node-to-workspace Mail"
 
 [[on-window-detected]]
-if.app-name-regex-substring = '^Outlook'
-run = ['move-node-to-workspace Mail']
+if.app-id = "com.readdle.SparkDesktop"
+run = ["move-node-to-workspace Mail"]
 
 [[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run = ['move-node-to-workspace Music']
+if.app-name-regex-substring = "^Outlook"
+run = ["move-node-to-workspace Mail"]
 
 [[on-window-detected]]
-if.app-id = 'org.mozilla.firefox'
-run = ['move-node-to-workspace Code']
+if.app-id = "com.spotify.client"
+run = ["move-node-to-workspace Music"]
 
 [[on-window-detected]]
-if.app-id = 'com.github.wez.wezterm'
-run = ['move-node-to-workspace Code']
+if.app-id = "org.mozilla.firefox"
+run = ["move-node-to-workspace Code"]
 
 [[on-window-detected]]
-if.app-id = 'com.microsoft.teams2'
+if.app-id = "com.github.wez.wezterm"
+run = ["move-node-to-workspace Code"]
+
+[[on-window-detected]]
+if.app-id = "com.microsoft.teams2"
 if.window-title-regex-substring = '^(Meeting join|Shared content|Captions|Interpreters|RTT) \|'
-run = ['move-node-to-workspace Meet']
+run = ["move-node-to-workspace Meet"]
 
 [[on-window-detected]]
-if.app-id = 'com.microsoft.teams2'
-run = ['move-node-to-workspace Chat']
+if.app-id = "com.microsoft.teams2"
+run = ["move-node-to-workspace Chat"]
 
 [[on-window-detected]]
-if.app-id = 'us.zoom.xos'
-run = ['move-node-to-workspace Meet']
+if.app-id = "us.zoom.xos"
+run = ["move-node-to-workspace Meet"]
 
 [[on-window-detected]]
-if.app-name-regex-substring = '^Google Meet$'
-run = ['move-node-to-workspace Meet']
+if.app-name-regex-substring = "^Google Meet$"
+run = ["move-node-to-workspace Meet"]
 
 [[on-window-detected]]
-if.app-id = 'ru.keepcoder.Telegram'
-run = ['move-node-to-workspace Chat']
+if.app-id = "ru.keepcoder.Telegram"
+run = ["move-node-to-workspace Chat"]
 
 [[on-window-detected]]
-if.app-id = 'net.whatsapp.WhatsApp'
-run = ['move-node-to-workspace Chat']
+if.app-id = "net.whatsapp.WhatsApp"
+run = ["move-node-to-workspace Chat"]
 
 [[on-window-detected]]
-if.app-id = 'com.apple.MobileSMS'
-run = ['move-node-to-workspace Chat']
+if.app-id = "com.apple.MobileSMS"
+run = ["move-node-to-workspace Chat"]
 
 [[on-window-detected]]
-if.app-id = 'com.apple.Pages'
-run = ['move-node-to-workspace Chat']
+if.app-id = "com.apple.Pages"
+run = ["move-node-to-workspace Chat"]
 
 # Catch-all — must stay last. First match wins, so specific rules above run
 # first; anything unmatched falls through to Other (ws 4).
 [[on-window-detected]]
-if = 'true'
-run = ['move-node-to-workspace Other']
+if = "true"
+run = ["move-node-to-workspace Other"]

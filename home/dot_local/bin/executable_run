@@ -6,24 +6,22 @@ root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 cd "$root"
 
 entries=$(
-    while IFS= read -r -d '' f; do
-        dir=$(dirname "$f")
-        case "$f" in
-        *package.json)
-            while IFS= read -r name; do
-                printf '%s\t[%s] npm run %s\tnpm run %s\n' "$dir" "$dir" "$name" "$name"
-            done < <(jq -r '.scripts // {} | keys[]' "$f")
-            ;;
-        *)
-            while IFS= read -r target; do
-                printf '%s\t[%s] make %s\tmake %s\n' "$dir" "$dir" "$target" "$target"
-            done < <(awk -F: '/^[a-zA-Z0-9_.-]+:[^=]*$/ && !/^\./ {print $1}' "$f")
-            ;;
-        esac
-    done < <(fd -t f -0 '^(package\.json|Makefile)$' .)
+  fd -t f -0 '^(package\.json|Makefile)$' . | while IFS= read -r -d '' f; do
+    dir=$(dirname "$f")
+    case "$f" in
+    *package.json)
+      jq -r --arg d "$dir" '.scripts // {} | keys[] | "\($d)\t[\($d)] npm run \(.)\tnpm run \(.)"' "$f" || true
+      ;;
+    *)
+      awk -F: -v d="$dir" '/^[a-zA-Z0-9_.-]+:[^=]*$/ && !/^\./ {printf "%s\t[%s] make %s\tmake %s\n", d, d, $1, $1}' "$f" || true
+      ;;
+    esac
+  done
 )
 
-[ -n "$entries" ] || { echo "no npm scripts or Makefile targets found in $root"; exit 1; }
+[ -n "$entries" ] || {
+  echo "no npm scripts or Makefile targets found in $root"; exit 1
+}
 
 selection=$(fzf --prompt="run> " --delimiter='\t' --with-nth=2 <<<"$entries")
 [ -n "$selection" ] || exit 0

@@ -40,5 +40,11 @@
 [hook "secrets"]
 	event = pre-commit
 	command = gitleaks git --pre-commit --staged --no-banner --redact --log-level warn
+[hook "hk-pre-commit"]
+	event = pre-commit
+	command = test \"${HK:-1}\" = \"0\" || /opt/homebrew/bin/hk run pre-commit --from-hook --staged
+[hook "hk-pre-push"]
+	event = pre-push
+	command = test \"${HK:-1}\" = \"0\" || /opt/homebrew/bin/hk run pre-push --from-hook
 [filter "jsonsort"]
 	clean = jq -S .

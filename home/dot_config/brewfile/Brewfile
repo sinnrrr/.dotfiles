@@ -39,6 +39,7 @@ brew git
 brew git-delta
 brew gitleaks
 brew helix
+brew hk
 brew imagemagick
 brew jq
 brew lazygit
@@ -53,8 +54,10 @@ brew prettier
 brew ruff
 brew rustup
 brew shellcheck
+brew shfmt
 brew stylua
 brew taplo
+brew tombi
 brew topgrade
 brew ty
 brew typos-cli

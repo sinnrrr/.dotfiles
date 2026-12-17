@@ -7,9 +7,6 @@ command = "vtsls"
 args = ["--stdio"]
 config.vtsls.autoUseWorkspaceTsdk = true
 
-[language-server.taplo.config]
-root_dir = [".git", "*.toml"]
-
 [[language]]
 name = "lua"
 auto-format = true
@@ -50,6 +47,7 @@ formatter = { command = "dprint", args = ["fmt", "--stdin", "md"] }
 [[language]]
 name = "toml"
 auto-format = true
+language-servers = ["tombi"]
 
 [[language]]
 name = "python"

@@ -1,25 +1,25 @@
 [misc]
 disable = [
-    "system",
-    "claude_code",
-    "node",
-    "pnpm",
-    "pip3",
-    "containers",
-    "helix",
-    "helm",
-    "ollama",
-    "github_cli_extensions",
-    "github_cli_skills",
-    "bun",
-    "bun_packages",
-    "uv",
-    "chezmoi",
+  "system",
+  "claude_code",
+  "node",
+  "pnpm",
+  "pip3",
+  "containers",
+  "helix",
+  "helm",
+  "ollama",
+  "github_cli_extensions",
+  "github_cli_skills",
+  "bun",
+  "bun_packages",
+  "uv",
+  "chezmoi",
 ]
 
 [git]
 repos = [
-    "~/Work/*/",
+  "~/Work/*/",
 ]
 pull_predefined = false
 fallback_to_fetch_default = true

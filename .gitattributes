@@ -3,4 +3,4 @@ home/.chezmoitemplates/karabiner/karabiner.json filter=jsonsort
 home/dot_claude/keybindings.json filter=jsonsort
 home/dot_config/ccstatusline/settings.json filter=jsonsort
 home/dot_config/linearmouse/linearmouse.json filter=jsonsort
-home/dot_config/homebrew/trust.json filter=jsonsort
+home/dot_config/homebrew/private_trust.json filter=jsonsort

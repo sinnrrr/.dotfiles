@@ -12,12 +12,12 @@ other-lines = "error"
 
 [keys.normal.space]
 g = [
-    ":write-all", 
-    ":new", 
-    ":insert-output lazygit", 
-    ":set mouse false", # First disable mouse to hint helix into activating it
-    ":set mouse true",
-    ":buffer-close!", 
-    ":redraw", 
-    ":reload-all"
+  ":write-all",
+  ":new",
+  ":insert-output lazygit",
+  ":set mouse false",  # First disable mouse to hint helix into activating it
+  ":set mouse true",
+  ":buffer-close!",
+  ":redraw",
+  ":reload-all"
 ]

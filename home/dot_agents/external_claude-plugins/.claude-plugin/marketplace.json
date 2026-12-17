@@ -7,11 +7,6 @@
       "name": "lsp",
       "source": "./plugins/lsp",
       "description": "Language servers that push diagnostics to Claude after edits"
-    },
-    {
-      "name": "guards",
-      "source": "./plugins/guards",
-      "description": "Hooks that steer tool use"
     }
   ]
 }

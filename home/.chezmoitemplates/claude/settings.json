@@ -24,7 +24,6 @@
     "cc-plugin-you-should-know@builtin": true,
     "context7@claude-plugins-official": true,
     "diagram-design@diagram-design": true,
-    "guards@dotfiles": true,
     "lazygit@claude-lazygit": true,
     "lsp@dotfiles": true,
     "lua-lsp@claude-plugins-official": true,

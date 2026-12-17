@@ -11,7 +11,7 @@ repo = {{ $localRepo | quote }}
 dir = {{ $localDir | quote }}
 
 [scriptEnv]
-PATH = {{ printf "/opt/homebrew/bin:%s/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin" .chezmoi.homeDir | quote }}
+BASH_ENV = {{ joinPath .chezmoi.sourceDir "dot_config/shell/env.sh" | quote }}
 
 [diff]
 exclude = ["scripts"]

@@ -28,3 +28,5 @@ export CODING_AGENT=claude
 export CLAUDE_BIN_PATH="$XDG_DATA_HOME/mise/shims/claude"
 export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1
 export BAT_THEME="Catppuccin Mocha"
+[ -n "$HOMEBREW_PREFIX" ] || export PATH="/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$HOME/.local/bin:$PATH"
+export HOMEBREW_PREFIX=/opt/homebrew

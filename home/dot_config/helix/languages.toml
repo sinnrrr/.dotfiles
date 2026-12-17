@@ -35,14 +35,14 @@ file-types = [{ glob = "*gitconfig*" }, { glob = ".config/git/*config*" }, { glo
 
 [[language]]
 name = "json"
-formatter = { command = "dprint", args = ["fmt", "--stdin", "json"] }
+formatter = { command = "prettier", args = ["--parser", "json"] }
 
 [[language]]
 name = "markdown"
 auto-format = true
 soft-wrap.enable = true
 language-servers = ["mdpls"]
-formatter = { command = "dprint", args = ["fmt", "--stdin", "md"] }
+formatter = { command = "prettier", args = ["--parser", "markdown"] }
 
 [[language]]
 name = "toml"

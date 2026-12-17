@@ -28,7 +28,6 @@ brew ccusage
 brew commitlint
 brew deno
 brew difftastic
-brew dprint
 brew duti
 brew fd
 brew fish

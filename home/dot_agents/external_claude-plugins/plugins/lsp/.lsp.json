@@ -1,11 +1,88 @@
 {
+  "bash": {
+    "args": [
+      "start"
+    ],
+    "command": "bash-language-server",
+    "diagnostics": false,
+    "extensionToLanguage": {
+      ".bash": "shellscript",
+      ".sh": "shellscript"
+    }
+  },
+  "css": {
+    "args": [
+      "--stdio"
+    ],
+    "command": "vscode-css-language-server",
+    "extensionToLanguage": {
+      ".css": "css",
+      ".less": "less",
+      ".scss": "scss"
+    }
+  },
+  "fish": {
+    "args": [
+      "start"
+    ],
+    "command": "fish-lsp",
+    "extensionToLanguage": {
+      ".fish": "fish"
+    }
+  },
+  "json": {
+    "args": [
+      "--stdio"
+    ],
+    "command": "vscode-json-language-server",
+    "extensionToLanguage": {
+      ".json": "json",
+      ".jsonc": "jsonc"
+    }
+  },
+  "python": {
+    "args": [
+      "server"
+    ],
+    "command": "ruff",
+    "diagnostics": false,
+    "extensionToLanguage": {
+      ".py": "python",
+      ".pyi": "python"
+    },
+    "initializationOptions": {
+      "settings": {
+        "lint": {
+          "extendSelect": [
+            "ANN",
+            "B",
+            "BLE",
+            "ASYNC",
+            "PGH",
+            "RUF"
+          ],
+          "ignore": [
+            "B008",
+            "RUF005",
+            "RUF010",
+            "RUF021",
+            "RUF022",
+            "RUF023"
+          ]
+        }
+      }
+    }
+  },
   "taplo": {
-    "command": "taplo",
     "args": [
       "lsp",
       "--no-auto-config",
       "stdio"
     ],
+    "command": "taplo",
+    "extensionToLanguage": {
+      ".toml": "toml"
+    },
     "settings": {
       "evenBetterToml": {
         "taplo": {
@@ -14,101 +91,38 @@
           }
         }
       }
-    },
-    "extensionToLanguage": {
-      ".toml": "toml"
-    }
-  },
-  "yaml": {
-    "command": "yaml-language-server",
-    "args": [
-      "--stdio"
-    ],
-    "extensionToLanguage": {
-      ".yaml": "yaml",
-      ".yml": "yaml"
-    }
-  },
-  "json": {
-    "command": "vscode-json-language-server",
-    "args": [
-      "--stdio"
-    ],
-    "extensionToLanguage": {
-      ".json": "json",
-      ".jsonc": "jsonc"
-    }
-  },
-  "bash": {
-    "command": "bash-language-server",
-    "args": [
-      "start"
-    ],
-    "extensionToLanguage": {
-      ".sh": "shellscript",
-      ".bash": "shellscript"
-    },
-    "diagnostics": false
-  },
-  "css": {
-    "command": "vscode-css-language-server",
-    "args": [
-      "--stdio"
-    ],
-    "extensionToLanguage": {
-      ".css": "css",
-      ".scss": "scss",
-      ".less": "less"
-    }
-  },
-  "fish": {
-    "command": "fish-lsp",
-    "args": [
-      "start"
-    ],
-    "extensionToLanguage": {
-      ".fish": "fish"
     }
   },
   "typescript": {
-    "command": "vtsls",
     "args": [
       "--stdio"
     ],
-    "settings": {
-      "vtsls": {
-        "autoUseWorkspaceTsdk": true
-      }
-    },
+    "command": "vtsls",
+    "diagnostics": false,
     "extensionToLanguage": {
-      ".ts": "typescript",
-      ".tsx": "typescriptreact",
-      ".mts": "typescript",
+      ".cjs": "javascript",
       ".cts": "typescript",
       ".js": "javascript",
       ".jsx": "javascriptreact",
       ".mjs": "javascript",
-      ".cjs": "javascript"
+      ".mts": "typescript",
+      ".ts": "typescript",
+      ".tsx": "typescriptreact"
     },
-    "diagnostics": false
-  },
-  "python": {
-    "command": "ruff",
-    "args": [
-      "server"
-    ],
-    "initializationOptions": {
-      "settings": {
-        "lint": {
-          "extendSelect": ["ANN", "B", "BLE", "ASYNC", "PGH", "RUF"],
-          "ignore": ["B008", "RUF005", "RUF010", "RUF021", "RUF022", "RUF023"]
-        }
+    "settings": {
+      "vtsls": {
+        "autoUseWorkspaceTsdk": true
       }
-    },
+    }
+  },
+  "yaml": {
+    "args": [
+      "--stdio"
+    ],
+    "command": "yaml-language-server",
     "extensionToLanguage": {
-      ".py": "python",
-      ".pyi": "python"
-    },
-    "diagnostics": false
+      ".yaml": "yaml",
+      ".yml": "yaml"
+    }
   }
 }

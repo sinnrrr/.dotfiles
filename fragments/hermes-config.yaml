@@ -4,7 +4,7 @@ delegation:
     model_map:
       options:
         - name: fast
-          description: 'Cheap and quick: reading files, summaries, simple lookups.'
+          description: "Cheap and quick: reading files, summaries, simple lookups."
           provider: anthropic
           model: claude-haiku-5-5
         - name: standard
@@ -20,7 +20,22 @@ delegation:
   max_spawn_depth: 2
 display:
   status_bar:
-    fields: [model, context_detail, context_pct, compressions, bg_tasks, bg_processes, bg_subagents, goal, focus, yolo, stash, battery, title]
+    fields:
+      [
+        model,
+        context_detail,
+        context_pct,
+        compressions,
+        bg_tasks,
+        bg_processes,
+        bg_subagents,
+        goal,
+        focus,
+        yolo,
+        stash,
+        battery,
+        title,
+      ]
   tui_native: false
   tui_statusbar: bottom
   tui_status_indicator: unicode

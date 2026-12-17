@@ -1,12 +1,14 @@
 {
-  "name": "dotfiles",
-  "owner": { "name": "sinnrrr" },
   "description": "Local Claude Code plugins from dotfiles",
+  "name": "dotfiles",
+  "owner": {
+    "name": "sinnrrr"
+  },
   "plugins": [
     {
+      "description": "Language servers that push diagnostics to Claude after edits",
       "name": "lsp",
-      "source": "./plugins/lsp",
-      "description": "Language servers that push diagnostics to Claude after edits"
+      "source": "./plugins/lsp"
     }
   ]
 }

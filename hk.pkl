@@ -8,17 +8,32 @@ steps {
   ["tombi"] = Builtins.tombi
   ["tombi_format"] = Builtins.tombi_format
   ["typos"] = Builtins.typos
+  ["jq"] = (Builtins.jq) { exclude = "**/modify_*" }
+  ["prettier"] = (Builtins.prettier) { exclude = List("**/*.json", "**/*.md") }
+  ["hk_validate"] = Builtins.hk_validate
+  ["check_merge_conflict"] = Builtins.check_merge_conflict
+  ["check_executables_have_shebangs"] = Builtins.check_executables_have_shebangs
+  ["check_symlinks"] = Builtins.check_symlinks
   ["chezmoi"] {
     glob = List("home/**", "fragments/**")
-    check = "chezmoi --source \"$PWD\" --no-pager diff --exclude none > /dev/null"
+    check = new CommandSpec {
+      command = "chezmoi --source \"$PWD\" --no-pager diff --exclude none > /dev/null"
+      effect = "read"
+    }
   }
   ["fish"] {
     glob = "**/*.fish"
-    check = "for file in {{files}}; do fish --no-execute \"$file\" || exit 1; done"
+    check = new CommandSpec {
+      command = "for file in {{files}}; do fish --no-execute \"$file\" || exit 1; done"
+      effect = "read"
+    }
   }
   ["fish_indent"] {
     glob = "**/*.fish"
-    check = "fish_indent --check {{files}}"
+    check = new CommandSpec {
+      command = "fish_indent --check {{files}}"
+      effect = "read"
+    }
     fix = "fish_indent --write {{files}}"
   }
 }

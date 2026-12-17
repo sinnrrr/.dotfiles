@@ -6,7 +6,6 @@
     "coleam00/archon/archon"
   ],
   "trustedtaps": [
-    "mhaeuser/mhaeuser",
     "nikitabobko/tap",
     "rcmdnk/file"
   ]

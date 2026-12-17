@@ -1,6 +1,8 @@
 {
-  "name": "lsp",
-  "version": "1.9.1",
+  "author": {
+    "name": "sinnrrr"
+  },
   "description": "Language servers that push diagnostics to Claude after edits",
-  "author": { "name": "sinnrrr" }
+  "name": "lsp",
+  "version": "1.9.1"
 }

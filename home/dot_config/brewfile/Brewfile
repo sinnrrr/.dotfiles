@@ -79,7 +79,6 @@ cask lulu
 cask orbstack
 cask soundanchor
 cask spotify
-cask vicinae
 cask wezterm@nightly
 
 # Main file

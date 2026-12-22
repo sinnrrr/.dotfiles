@@ -1,7 +1,0 @@
-{
-  "$schema": "https://vicinae.com/schemas/config.json",
-  "imports": [
-    "local.json",
-    "dotfiles.json"
-  ]
-}

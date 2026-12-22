@@ -44,9 +44,6 @@ ctrl-alt-cmd-r = "reload-config"
 ctrl-alt-cmd-t = "layout tiles accordion"
 ctrl-alt-cmd-b = "exec-and-forget open -na Firefox"
 ctrl-alt-cmd-o = 'exec-and-forget open -n /System/Applications/System\ Settings.app'
-ctrl-alt-cmd-d = "exec-and-forget vicinae toggle"
-ctrl-alt-cmd-m = "exec-and-forget vicinae dictation toggle"
-ctrl-alt-cmd-v = "exec-and-forget vicinae 'vicinae://launch/clipboard/history?toggle=true'"
 ctrl-alt-cmd-e = "exec-and-forget open ~/Downloads"
 ctrl-alt-cmd-p = "exec-and-forget screencapture -cix /dev/null"
 ctrl-alt-cmd-enter = ["exec-and-forget wezterm-new-tab", "workspace Code"]

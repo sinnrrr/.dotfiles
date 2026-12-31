@@ -17,7 +17,7 @@ steps {
   ["chezmoi"] {
     glob = List("home/**", "fragments/**")
     check = new CommandSpec {
-      command = "chezmoi --source \"$PWD\" --no-pager diff --exclude none > /dev/null"
+      command = "chezmoi --source \"$PWD\" --mode file --no-pager diff --exclude none > /dev/null"
       effect = "read"
     }
   }

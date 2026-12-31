@@ -6,5 +6,15 @@
     "command": "/opt/homebrew/bin/atuin",
     "env": {},
     "type": "stdio"
+  },
+  "fli": {
+    "args": [
+      "--from",
+      "flights[mcp]@latest",
+      "fli-mcp"
+    ],
+    "command": "/opt/homebrew/bin/uvx",
+    "env": {},
+    "type": "stdio"
   }
 }
